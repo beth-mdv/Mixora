@@ -16,6 +16,9 @@
     <link rel="stylesheet" href="./css/tailwind.css" />
     <link rel="stylesheet" href="./css/style.css?v=hero-top-4" />
     <link rel="stylesheet" href="./css/builder.css" />
+    <script src="./js/site.js" defer></script>
+    <script src="./js/coffee-catalog.js" defer></script>
+    <script src="./js/cart.js" defer></script>
     <script src="./js/builder.js" defer></script>
   </head>
 
@@ -45,7 +48,7 @@
         <nav id="primary-navigation" aria-label="Main navigation" class="flex min-w-0 items-center gap-[26px] text-[13px] max-[800px]:flex-wrap max-[800px]:gap-3 max-[540px]:text-[11px] max-[767px]:hidden">
           <a class="-mx-2 -my-1 rounded-full px-2 py-1" href="index.html#products">Shop products</a>
           <a class="-mx-2 -my-1 rounded-full px-2 py-1" href="contact.html">Contact us</a>
-          <a class="-mx-2 -my-1 rounded-full px-2 py-1" href="#step-01">Create your mix <span aria-hidden="true">→</span></a>
+          <a class="-mx-2 -my-1 rounded-full px-2 py-1" href="builder.html">Create your mix <span aria-hidden="true">→</span></a>
         </nav>
 
         <a class="justify-self-center max-[767px]:col-start-2 max-[767px]:row-start-1" href="index.html" aria-label="Mixora home">
@@ -53,7 +56,7 @@
         </a>
 
         <nav aria-label="Shopping and account" class="relative flex items-center justify-self-end gap-[22px] max-[800px]:gap-2 max-[767px]:col-start-3 max-[767px]:row-start-1">
-          <button class="absolute -left-10 top-1/2 inline-flex h-8 w-8 shrink-0 -translate-y-1/2 items-center justify-center rounded-full max-[767px]:hidden" type="button" aria-label="Search coffee blends" aria-expanded="false">
+          <button class="absolute -left-10 top-1/2 inline-flex h-8 w-8 shrink-0 -translate-y-1/2 items-center justify-center rounded-full max-[767px]:hidden" type="button" aria-label="Search coffee blends" aria-expanded="false" aria-controls="desktop-search-panel" data-desktop-search-toggle>
             <svg class="h-[22px] w-[22px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 4 4" /></svg>
           </button>
           <a class="relative flex h-8 w-8 shrink-0 items-center justify-center" href="cart.html" aria-label="Shopping cart" data-cart-link>
@@ -65,6 +68,173 @@
         </nav>
       </div>
     </header>
+
+    <section
+      id="desktop-search-panel"
+      class="fixed right-12 top-[75px] z-[60] hidden w-[min(92vw,420px)] rounded-2xl border border-[#B9A99C] bg-[#FFF9ED] p-5 text-[#27140D] shadow-xl max-[767px]:hidden"
+      aria-label="Search coffee blends"
+      aria-hidden="true"
+      inert
+      data-desktop-search-panel
+    >
+      <form
+        class="flex flex-col"
+        role="search"
+        data-search-form
+      >
+        <div class="flex items-center gap-2">
+        <label class="sr-only" for="desktop-product-search"
+          >Search coffee blends</label
+        >
+        <input
+          class="min-w-0 flex-1 rounded-lg border border-[#B9A99C] bg-transparent px-3 py-2 font-[Inter,sans-serif] text-sm placeholder:text-[#27140D]/60 focus-visible:border-[#FC4696] focus-visible:outline-2 focus-visible:outline-[#FC4696]"
+          id="desktop-product-search"
+          type="search"
+          placeholder="Search coffee blends"
+          autocomplete="off"
+          aria-controls="desktop-search-results"
+          data-product-search
+        />
+        <button
+          class="rounded-md px-2 py-2 font-[Inter,sans-serif] text-xs text-[#27140D] transition-colors hover:text-[#FC4696] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FC4696]"
+          type="button"
+          aria-label="Clear search"
+          data-search-clear
+        >
+          Clear
+        </button>
+        <button
+          class="flex h-9 w-9 items-center justify-center rounded-full transition-colors hover:bg-[#FC4696]/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FC4696]"
+          type="button"
+          aria-label="Close search"
+          data-search-close
+        >
+          <svg
+            class="h-5 w-5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="m6 6 12 12M18 6 6 18" />
+          </svg>
+        </button>
+        </div>
+      <p class="sr-only" role="status" aria-live="polite" data-search-status></p>
+      <ul
+        class="mt-3 max-h-72 overflow-y-auto"
+        id="desktop-search-results"
+        data-search-results
+      ></ul>
+      </form>
+    </section>
+
+    <div
+      class="pointer-events-none fixed inset-0 z-40 bg-[#27140D]/30 opacity-0 data-[open]:opacity-100 transition-opacity duration-300 motion-reduce:transition-none max-[767px]:block"
+      data-drawer-backdrop
+      aria-hidden="true"
+      inert
+    ></div>
+
+    <div
+      id="mobile-navigation-drawer"
+      class="pointer-events-none fixed left-0 top-0 z-50 hidden h-dvh w-[80vw] max-w-[360px] -translate-x-full data-[open]:translate-x-0 overflow-y-auto bg-[#FFF9ED] font-[Inter,sans-serif] text-[#27140D] shadow-xl transition-transform duration-300 motion-reduce:transition-none max-[767px]:block"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Mobile navigation"
+      aria-hidden="true"
+      inert
+    >
+      <div class="px-6 pt-5">
+        <div class="flex min-h-12 items-center justify-end">
+          <button
+            class="flex h-12 w-12 items-center justify-center"
+            type="button"
+            aria-label="Close navigation menu"
+            data-drawer-close
+          >
+            <svg
+              class="h-6 w-6"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="m6 6 12 12M18 6 6 18" />
+            </svg>
+          </button>
+        </div>
+
+        <nav class="mt-4 flex flex-col" aria-label="Mobile navigation links">
+          <a
+            class="flex min-h-12 items-center border-b border-[#B9A99C] text-sm font-medium tracking-[0.04em]"
+            href="index.html#products"
+            >SHOP PRODUCTS</a
+          >
+          <a
+            class="flex min-h-12 items-center border-b border-[#B9A99C] text-sm font-medium tracking-[0.04em]"
+            href="builder.html"
+            >CREATE YOUR MIX</a
+          >
+          <a
+            class="flex min-h-12 items-center border-b border-[#B9A99C] text-sm font-medium tracking-[0.04em]"
+            href="index.html#about"
+            >ABOUT MIXORA</a
+          >
+          <a
+            class="flex min-h-12 items-center border-b border-[#B9A99C] text-sm font-medium tracking-[0.04em]"
+            href="contact.html"
+            >CONTACT US</a
+          >
+        </nav>
+
+        <form
+          class="mt-6 border-t border-[#B9A99C] pt-5"
+          role="search"
+          data-search-form
+        >
+          <label
+            class="mb-2 block font-[Inter,sans-serif] text-sm font-medium"
+            for="mobile-product-search"
+            >Search coffee blends</label
+          >
+          <div class="flex items-center gap-2">
+            <input
+              class="min-w-0 flex-1 rounded-lg border border-[#B9A99C] bg-transparent px-3 py-2 font-[Inter,sans-serif] text-sm placeholder:text-[#27140D]/60 focus-visible:border-[#FC4696] focus-visible:outline-2 focus-visible:outline-[#FC4696]"
+              id="mobile-product-search"
+              type="search"
+              placeholder="Try citrus or caramel"
+              autocomplete="off"
+              aria-controls="mobile-search-results"
+              data-product-search
+            />
+            <button
+              class="rounded-md px-2 py-2 font-[Inter,sans-serif] text-xs transition-colors hover:text-[#FC4696] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FC4696]"
+              type="button"
+              aria-label="Clear search"
+              data-search-clear
+            >
+              Clear
+            </button>
+          </div>
+          <p
+            class="mt-2 font-[Inter,sans-serif] text-xs"
+            role="status"
+            aria-live="polite"
+            data-search-status
+          ></p>
+          <ul
+            class="max-h-64 overflow-y-auto"
+            id="mobile-search-results"
+            data-search-results
+          ></ul>
+        </form>
+      </div>
+    </div>
 
     <main id="main-content" class="builder-main">
       <div class="mixora-hero-top" aria-hidden="true">
@@ -373,7 +543,7 @@
                 <section class="price-breakdown"><h2>Price breakdown</h2><dl><div><dt>Coffee beans</dt><dd data-price="beansCost">—</dd></div><div><dt>Roast level</dt><dd data-price="roastFee">—</dd></div><div><dt>Blend type</dt><dd data-price="blendFee">—</dd></div><div><dt>Coffee format</dt><dd data-price="formatFee">—</dd></div><div><dt>Package size</dt><dd data-price="packageMultiplier">—</dd></div></dl></section>
               </div>
               <div class="total-actions"><div class="total-row"><span>Total Price</span><strong data-price="total">—</strong></div><div class="button-row"><button class="secondary-button shadow-none transition-[transform,translate,box-shadow] duration-200 ease-out hover:-translate-y-[4px] hover:shadow-[0_6px_0_#C9C2BD] active:translate-y-[3px] active:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FC4696] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:translate-y-0" type="button" data-builder-back>← Back</button><button class="primary-button shadow-none transition-[transform,translate,box-shadow] duration-200 ease-out hover:-translate-y-[4px] hover:shadow-[0_6px_0_#C9C2BD] active:translate-y-[3px] active:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FC4696] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:translate-y-0" type="button" disabled data-builder-add-to-cart aria-describedby="checkout-status">Add to cart</button></div></div>
-              <p class="checkout-status" id="checkout-status">Cart is unavailable.</p>
+              <p class="checkout-status" id="checkout-status" role="alert"></p>
             </form>
           </div>
 
@@ -410,7 +580,7 @@
         <p id="cart-success-description">Your one-of-a-kind coffee is now just a checkout away.</p>
       </div>
       <div class="cart-success-actions">
-        <button class="primary-button shadow-none transition-[transform,translate,box-shadow] duration-200 ease-out hover:-translate-y-[4px] hover:shadow-[0_6px_0_#C9C2BD] active:translate-y-[3px] active:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FC4696] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:translate-y-0" type="button" disabled>Go to the cart <span aria-hidden="true">→</span></button>
+        <a class="primary-button shadow-none transition-[transform,translate,box-shadow] duration-200 ease-out hover:-translate-y-[4px] hover:shadow-[0_6px_0_#C9C2BD] active:translate-y-[3px] active:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FC4696] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:translate-y-0" href="cart.html">Go to the cart <span aria-hidden="true">→</span></a>
         <a class="secondary-button shadow-none transition-[transform,translate,box-shadow] duration-200 ease-out hover:-translate-y-[4px] hover:shadow-[0_6px_0_#C9C2BD] active:translate-y-[3px] active:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FC4696] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:translate-y-0" href="index.html#products">Continue shopping</a>
       </div>
     </dialog>
@@ -423,7 +593,7 @@
       <div class="builder-footer-main">
         <div class="footer-brand"><img src="assets/images/footer-logo.png" alt="Mixora" /><p>Made for your taste.</p></div>
         <div class="footer-link-groups">
-          <nav aria-label="Explore"><h2>Explore</h2><a href="index.html#products">Shop Products</a><a href="#step-01">Create Your Mix</a><a href="index.html#about">About Us</a></nav>
+          <nav aria-label="Explore"><h2>Explore</h2><a href="index.html#products">Shop Products</a><a href="builder.html">Create Your Mix</a><a href="index.html#about">About Us</a></nav>
           <nav aria-label="Support"><h2>Support</h2><a href="contact.html">Contact Us</a><a href="contact.html">Shipping &amp; Returns</a><a href="contact.html">FAQ</a></nav>
           <nav aria-label="Legal"><h2>Legal</h2><a href="#">Privacy Policy</a><a href="#">Terms of Service</a></nav>
         </div>

@@ -30,6 +30,8 @@
       defer
     ></script>
     <script src="./js/site.js" defer></script>
+    <script src="./js/coffee-catalog.js" defer></script>
+    <script src="./js/cart.js" defer></script>
   </head>
 
   <body>
@@ -82,7 +84,7 @@
 
           <a
             class="-mx-2 -my-1 rounded-full px-2 py-1 transition-colors duration-200 ease-in-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FC4696] motion-reduce:transition-none"
-            href="#create"
+            href="builder.html"
           >
             Create your mix
             <span aria-hidden="true">→</span>
@@ -268,7 +270,7 @@
           >
           <a
             class="flex min-h-12 items-center border-b border-[#B9A99C] text-sm font-medium tracking-[0.04em]"
-            href="#create"
+            href="builder.html"
             >CREATE YOUR MIX</a
           >
           <a
@@ -377,7 +379,7 @@
           <div class="actions">
             <a
               class="pill pill-dark shadow-none transition-[transform,translate,box-shadow] duration-200 ease-out hover:-translate-y-[4px] hover:shadow-[0_6px_0_#C9C2BD] active:translate-y-[3px] active:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FC4696] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:translate-y-0"
-              href="constructor.html"
+              href="builder.html"
             >
               Create your mix
 
@@ -978,7 +980,7 @@
               and make it truly yours.
             </p>
 
-            <a href="constructor.html" class="text-link">
+            <a href="builder.html" class="text-link">
               Create your mix
 
               <span aria-hidden="true">→ </span>
@@ -1557,7 +1559,7 @@
 
           <a
             class="text-[12px] leading-[18px] transition-opacity hover:opacity-75 focus-visible:opacity-75"
-            href="constructor.html"
+            href="builder.html"
           >
             Create Your Mix
           </a>
@@ -1641,30 +1643,6 @@
     </footer>
 
     <script>
-      const cartLink = document.querySelector("[data-cart-link]");
-      const cartBadge = cartLink.querySelector("[data-cart-badge]");
-
-      function updateCartCount(count) {
-        const normalizedCount = Number.isFinite(count)
-          ? Math.max(0, Math.floor(count))
-          : 0;
-        const badgeLabel = normalizedCount > 99 ? "99+" : String(normalizedCount);
-
-        cartBadge.textContent = badgeLabel;
-        cartBadge.classList.toggle("hidden", normalizedCount === 0);
-        cartBadge.classList.toggle("inline-flex", normalizedCount > 0);
-        cartLink.setAttribute(
-          "aria-label",
-          normalizedCount === 0
-            ? "Shopping cart"
-            : `Shopping cart, ${normalizedCount} ${
-                normalizedCount === 1 ? "item" : "items"
-              }`,
-        );
-      }
-
-      updateCartCount(3);
-
       const productGrid = document.querySelector(".product-grid");
       const productCards = [...productGrid.querySelectorAll(".product")];
 

@@ -585,7 +585,11 @@ label:has(> input[type="radio"]:checked) .radio-control {
 }
 
 .checkout-status {
-  color: var(--builder-muted);
+  color: #a51c48;
+}
+
+.checkout-status:empty {
+  display: none;
 }
 
 .step-error {
@@ -684,10 +688,6 @@ html:has(.cart-success-dialog:modal) {
   gap: 8px;
   width: 100%;
   margin: 0;
-}
-
-.cart-success-actions .primary-button:disabled {
-  opacity: 1;
 }
 
 @keyframes cart-success-enter {
