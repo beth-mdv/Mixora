@@ -1,36 +1,17 @@
 (() => {
-  const countries = { brazil: "Brazil", colombia: "Colombia", ethiopia: "Ethiopia" };
-  // Demo prices and fees are in integer kopecks per 250 g.
-  const lots = {
-    brazil: { country: "brazil", name: "Brazil", process: "Natural", notes: "Chocolate, nutty", price: 33000 },
-    colombia: { country: "colombia", name: "Colombia", process: "Washed", notes: "Caramel, citrus", price: 36000 },
-    "ethiopia-a": { country: "ethiopia", name: "Ethiopia — Lot A", region: "Sidama", process: "Washed", notes: "Fruity, citrusy", price: 39000 },
-    "ethiopia-b": { country: "ethiopia", name: "Ethiopia — Lot B", region: "Guji", process: "Natural", notes: "Berry notes", price: 42000 },
-  };
-  const blendFees = { "single-origin": 0, "custom-blend": 3000 };
-  const roasts = {
-    light: { name: "Light", taste: [4, 3, 1, 2], fee: 0 },
-    medium: { name: "Medium", taste: [3, 4, 2, 3], fee: 2000 },
-    dark: { name: "Dark", taste: [2, 2, 4, 4], fee: 3000 },
-  };
-  const formats = {
-    "whole-bean": { name: "Whole Bean", fee: 0 },
-    "ground-coffee": { name: "Ground Coffee", fee: 1000 },
-  };
-  const sizes = {
-    "250g": { name: "Small size", grams: 250 },
-    "500g": { name: "Medium size", grams: 500 },
-    "1000g": { name: "Large size", grams: 1000 },
-  };
+  const { countries, lots, blendFees, roasts, formats, sizes, brewingMethods, hasOption } =
+    typeof module !== "undefined" && module.exports
+      ? require("./coffee-catalog.js")
+      : window.MixoraCoffeeCatalog;
 
   function calculatePrice(configuration) {
     if (!configuration) return null;
     const { firstLot, secondLot, blendType, ratio, roast, format, packageSize } = configuration;
-    if (!Object.hasOwn(lots, firstLot) || !Object.hasOwn(blendFees, blendType)
-      || !Object.hasOwn(sizes, packageSize)
-      || (secondLot != null && !Object.hasOwn(lots, secondLot))
-      || (roast != null && !Object.hasOwn(roasts, roast))
-      || (format != null && !Object.hasOwn(formats, format))) {
+    if (!hasOption(lots, firstLot) || !hasOption(blendFees, blendType)
+      || !hasOption(sizes, packageSize)
+      || (secondLot != null && !hasOption(lots, secondLot))
+      || (roast != null && !hasOption(roasts, roast))
+      || (format != null && !hasOption(formats, format))) {
       return null;
     }
 
@@ -66,11 +47,6 @@
     currencyDisplay: "narrowSymbol",
     trailingZeroDisplay: "stripIfInteger",
   });
-  const brewingMethods = {
-    espresso: "Espresso machine",
-    "pour-over": "Pour-over",
-    "french-press": "French press",
-  };
   const radioFields = {
     "lot-step-1": "firstLot",
     "lot-step-2": "secondLot",
@@ -79,6 +55,7 @@
     format: "format",
     package: "packageSize",
   };
+  const radioOptions = { firstLot: lots, secondLot: lots, blendType: blendFees, roast: roasts, format: formats, packageSize: sizes };
   const state = {
     step: 0,
     country: "ethiopia",
@@ -219,6 +196,7 @@
     step.querySelectorAll("[data-summary]").forEach((value) => {
       value.textContent = values[value.dataset.summary];
     });
+    updateCartButton();
   }
 
   function priceForStep(index, packageSize = state.packageSize) {
@@ -288,6 +266,12 @@
     (list.querySelector('[aria-selected="true"]') ?? fallback).focus();
   }
 
+  function syncRadios(step) {
+    step.querySelectorAll('input[type="radio"]').forEach((input) => {
+      input.checked = input.value === state[radioFields[input.name]];
+    });
+  }
+
   function activateStep(index, focusHeading = true) {
     const previous = steps[state.step];
     closeDropdown(previous.querySelector("[data-dropdown]"));
@@ -296,9 +280,7 @@
       step.hidden = stepIndex !== index;
       step.inert = step.hidden;
     });
-    steps[index].querySelectorAll('input[type="radio"]').forEach((input) => {
-      input.checked = input.value === state[radioFields[input.name]];
-    });
+    syncRadios(steps[index]);
     render();
     if (focusHeading) {
       steps[index].querySelector("h1").focus({ preventScroll: true });
@@ -313,18 +295,22 @@
     if (index === 1 && !priceForStep(index)) {
       return ["Choose a different second lot and a blend ratio from 1% to 99%.", '[name="lot-step-2"]'];
     }
-    if (index === 2 && !Object.hasOwn(roasts, state.roast)) {
+    if (index === 2 && !hasOption(roasts, state.roast)) {
       return ["Choose a roast level to continue.", '[name="roast"]'];
     }
     if (index === 3) {
-      if (!Object.hasOwn(formats, state.format) || !priceForStep(index)) {
+      if (!hasOption(formats, state.format) || !priceForStep(index)) {
         return ["Choose a coffee format and package size.", '[name="format"]'];
       }
-      if (state.format === "whole-bean" && !Object.hasOwn(brewingMethods, state.brewing)) {
+      if (state.format === "whole-bean" && !hasOption(brewingMethods, state.brewing)) {
         return ["Choose a brewing method.", ".brewing-section .dropdown-field"];
       }
     }
     return null;
+  }
+
+  function hasCartIssue() {
+    return steps.slice(0, -1).some((_, index) => issueForStep(index));
   }
 
   builder.addEventListener("submit", (event) => {
@@ -342,12 +328,19 @@
 
   builder.addEventListener("change", (event) => {
     const input = event.target;
-    if (!steps[state.step].contains(input) || input.type !== "radio" || !input.checked || input.matches(":disabled")) return;
+    const step = steps[state.step];
+    if (!step.contains(input) || input.type !== "radio" || !input.checked || input.matches(":disabled")) return;
+    if (!hasOption(radioFields, input.name)) return;
     const field = radioFields[input.name];
-    if (!field) return;
+    if (!hasOption(radioOptions[field], input.value)
+      || (field === "firstLot" && lots[input.value].country !== state.country)
+      || (field === "secondLot" && input.value === state.firstLot)) {
+      syncRadios(step);
+      return;
+    }
     state[field] = input.value;
     if (field === "firstLot") renderLots(1);
-    steps[state.step].querySelector(".step-error").textContent = "";
+    step.querySelector(".step-error").textContent = "";
     render();
   });
 
@@ -417,10 +410,71 @@
     if (dropdown && event.relatedTarget && !dropdown.contains(event.relatedTarget)) closeDropdown(dropdown);
   });
 
-  // A cart integration can call showModal() after confirming insertion.
   const cartSuccessDialog = document.querySelector("#cart-success-dialog");
   const addToCart = builder.querySelector("[data-builder-add-to-cart]");
+  const checkoutStatus = builder.querySelector("#checkout-status");
+  const cartAvailable = Boolean(addToCart && checkoutStatus && typeof cartSuccessDialog?.showModal === "function"
+    && typeof window.MixoraCart?.addItem === "function");
+  const cartClickQuietMs = 500;
+  let cartAttempt = null;
+  let cartQuietUntil = 0;
   let backdropPressed = false;
+
+  function updateCartButton() {
+    if (addToCart) addToCart.disabled = !cartAvailable || Boolean(cartAttempt?.saving) || hasCartIssue();
+    if (!cartAvailable && checkoutStatus) {
+      checkoutStatus.textContent = "Add to cart is unavailable on this page. Reload the page and try again.";
+    }
+  }
+
+  async function submitCart(event) {
+    if (!cartAvailable || cartAttempt || cartSuccessDialog.open || state.step !== 4) return;
+    const now = performance.now();
+    if (now < cartQuietUntil) {
+      cartQuietUntil = now + cartClickQuietMs;
+      return;
+    }
+    checkoutStatus.textContent = "";
+    const price = priceForStep(4);
+    if (!price || hasCartIssue()) {
+      checkoutStatus.textContent = "Review your mix and complete all selections before adding it to the cart.";
+      return;
+    }
+
+    const isCustom = state.blendType === "custom-blend";
+    const selectedLots = [{ id: state.firstLot, name: lots[state.firstLot].name, percentage: isCustom ? state.ratio : 100 }];
+    if (isCustom) {
+      selectedLots.push({ id: state.secondLot, name: lots[state.secondLot].name, percentage: 100 - state.ratio });
+    }
+
+    cartAttempt = {
+      saving: true,
+      point: event.detail > 0 ? { x: event.clientX, y: event.clientY } : null,
+    };
+    updateCartButton();
+    try {
+      await window.MixoraCart.addItem({
+        name: state.name,
+        blendType: state.blendType,
+        lots: selectedLots,
+        roast: roasts[state.roast].name,
+        format: formats[state.format].name,
+        brewingMethod: state.format === "whole-bean" ? brewingMethods[state.brewing] : null,
+        packageGrams: sizes[state.packageSize].grams,
+        unitPrice: price.total,
+        quantity: 1,
+      });
+      cartAttempt.saving = false;
+    } catch (error) {
+      cartAttempt = null;
+      checkoutStatus.textContent = `Could not add your mix to the cart. ${error.message}`;
+      return;
+    } finally {
+      updateCartButton();
+    }
+    cartQuietUntil = performance.now() + cartClickQuietMs;
+    cartSuccessDialog.showModal();
+  }
 
   function isCartBackdrop(event) {
     if (event.target !== cartSuccessDialog) return false;
@@ -429,29 +483,46 @@
       || event.clientY < bounds.top || event.clientY >= bounds.bottom;
   }
 
-  cartSuccessDialog.addEventListener("pointerdown", (event) => {
-    backdropPressed = isCartBackdrop(event);
-  });
+  if (cartAvailable) {
+    addToCart.addEventListener("click", submitCart);
 
-  cartSuccessDialog.addEventListener("click", (event) => {
-    if (backdropPressed && isCartBackdrop(event)) cartSuccessDialog.close();
-    backdropPressed = false;
-  });
+    cartSuccessDialog.addEventListener("pointerdown", (event) => {
+      backdropPressed = isCartBackdrop(event);
+    });
 
-  cartSuccessDialog.addEventListener("keydown", (event) => {
-    if (event.key !== "Tab") return;
-    const actions = [...cartSuccessDialog.querySelectorAll("a[href], button:enabled")];
-    const index = actions.indexOf(document.activeElement);
-    if (event.shiftKey ? index <= 0 : index === actions.length - 1) {
-      event.preventDefault();
-      (event.shiftKey ? actions.at(-1) : actions[0])?.focus();
-    }
-  });
+    cartSuccessDialog.addEventListener("click", (event) => {
+      const now = performance.now();
+      const point = cartAttempt?.point;
+      // The remaining clicks from Add can land on the newly opened modal or backdrop.
+      if (point && event.detail > 0 && now < cartQuietUntil
+        && Math.hypot(event.clientX - point.x, event.clientY - point.y) <= 12) {
+        event.preventDefault();
+        cartQuietUntil = now + cartClickQuietMs;
+      } else if (backdropPressed && isCartBackdrop(event)) {
+        cartSuccessDialog.close();
+      }
+      backdropPressed = false;
+    }, true);
 
-  cartSuccessDialog.addEventListener("close", () => {
-    backdropPressed = false;
-    if (!addToCart.disabled && !steps[4].hidden) addToCart.focus({ preventScroll: true });
-  });
+    cartSuccessDialog.addEventListener("keydown", (event) => {
+      if (event.key !== "Tab") return;
+      const actions = [...cartSuccessDialog.querySelectorAll("a[href], button:enabled")];
+      const index = actions.indexOf(document.activeElement);
+      if (event.shiftKey ? index <= 0 : index === actions.length - 1) {
+        event.preventDefault();
+        (event.shiftKey ? actions.at(-1) : actions[0])?.focus();
+      }
+    });
+
+    cartSuccessDialog.addEventListener("close", () => {
+      backdropPressed = false;
+      if (cartAttempt) {
+        cartAttempt = null;
+        cartQuietUntil = performance.now() + cartClickQuietMs;
+      }
+      if (!addToCart.disabled && !steps[4].hidden) addToCart.focus({ preventScroll: true });
+    });
+  }
 
   renderLots(0);
   renderLots(1);
