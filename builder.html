@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Build your own Mixora coffee blend." />
+    <title>Create your mix — Mixora</title>
+
+    <link rel="icon" type="image/png" href="./assets/images/header-logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Boldonse&family=DM+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/tailwind.css" />
+    <link rel="stylesheet" href="./css/style.css?v=hero-top-4" />
+    <link rel="stylesheet" href="./css/builder.css" />
+    <script src="./js/builder.js" defer></script>
+  </head>
+
+  <body class="builder-page">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <svg class="builder-frame-definitions" width="0" height="0" aria-hidden="true">
+      <defs>
+        <path id="builder-frame-corner" d="M48 0 A48 48 0 0 0 0 48" vector-effect="non-scaling-stroke" />
+        <g id="builder-frame-column-corners">
+          <use href="#builder-frame-corner" transform="translate(48) scale(-1 1)" />
+          <use href="#builder-frame-corner" x="48" />
+        </g>
+        <mask id="builder-frame-seam-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="96" height="96">
+          <path d="M48 0 A48 48 0 0 0 96 48 A48 48 0 0 0 48 96" transform="translate(.5 .5)" stroke="#fff" stroke-width="var(--frame-width)" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+        </mask>
+        <rect id="builder-frame-seam" width="96" height="96" fill="var(--frame-line)" mask="url(#builder-frame-seam-mask)" />
+      </defs>
+    </svg>
+
+    <header class="h-[75px] max-[767px]:h-auto">
+      <div class="mx-auto grid h-full w-[calc(100%-96px)] max-w-none grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-5 max-[800px]:gap-3 max-[769px]:w-[calc(100%-32px)] max-[767px]:h-auto max-[767px]:min-h-[75px] max-[767px]:grid-rows-[75px_auto] max-[767px]:gap-y-0">
+        <button class="hidden h-10 w-10 items-center justify-center max-[767px]:inline-flex" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-navigation-drawer">
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+        </button>
+
+        <nav id="primary-navigation" aria-label="Main navigation" class="flex min-w-0 items-center gap-[26px] text-[13px] max-[800px]:flex-wrap max-[800px]:gap-3 max-[540px]:text-[11px] max-[767px]:hidden">
+          <a class="-mx-2 -my-1 rounded-full px-2 py-1" href="index.html#products">Shop products</a>
+          <a class="-mx-2 -my-1 rounded-full px-2 py-1" href="contact.html">Contact us</a>
+          <a class="-mx-2 -my-1 rounded-full px-2 py-1" href="#step-01">Create your mix <span aria-hidden="true">→</span></a>
+        </nav>
+
+        <a class="justify-self-center max-[767px]:col-start-2 max-[767px]:row-start-1" href="index.html" aria-label="Mixora home">
+          <img class="h-[56px] w-[58px] object-contain mix-blend-multiply max-[800px]:h-12 max-[800px]:w-12 max-[540px]:h-10 max-[540px]:w-10" src="assets/images/header-logo.png" alt="Mixora symbol" />
+        </a>
+
+        <nav aria-label="Shopping and account" class="relative flex items-center justify-self-end gap-[22px] max-[800px]:gap-2 max-[767px]:col-start-3 max-[767px]:row-start-1">
+          <button class="absolute -left-10 top-1/2 inline-flex h-8 w-8 shrink-0 -translate-y-1/2 items-center justify-center rounded-full max-[767px]:hidden" type="button" aria-label="Search coffee blends" aria-expanded="false">
+            <svg class="h-[22px] w-[22px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 4 4" /></svg>
+          </button>
+          <a class="relative flex h-8 w-8 shrink-0 items-center justify-center" href="cart.html" aria-label="Shopping cart" data-cart-link>
+            <img class="h-6 w-6 shrink-0" src="assets/icons/cart.svg" alt="" />
+          </a>
+          <a class="flex h-8 w-8 shrink-0 items-center justify-center" href="profile.html" aria-label="User profile">
+            <img class="h-[27px] w-[27px] shrink-0" src="assets/icons/profile.svg" alt="" />
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="builder-main">
+      <div class="mixora-hero-top" aria-hidden="true">
+        <svg class="hero-corner hero-corner-left" viewBox="0 0 48 48"><use href="#builder-frame-corner" /></svg>
+        <svg class="hero-corner hero-corner-right" viewBox="0 0 48 48"><use href="#builder-frame-corner" /></svg>
+      </div>
+      <section class="builder-step" id="step-01" data-builder-step="1" aria-labelledby="step-01-title">
+        <div class="builder-shell builder-shell--891">
+          <div class="builder-column-guide" aria-hidden="true">
+            <svg viewBox="0 0 96 48"><use href="#builder-frame-column-corners" /></svg>
+            <svg viewBox="0 0 96 48"><use href="#builder-frame-column-corners" /></svg>
+          </div>
+          <div class="builder-form">
+            <header class="builder-title-block">
+              <p class="builder-eyebrow">STEP 01 OF 05</p>
+              <h1 class="builder-title" id="step-01-title">Choose the <span>beans</span></h1>
+              <p class="builder-description">Select a coffee lot and explore its characteristics.</p>
+            </header>
+
+            <form class="builder-form-content" action="#" method="post" aria-label="Choose beans">
+              <fieldset class="field-section field-section--country">
+                <legend class="field-heading-row"><span class="field-heading">Country of origin</span><span class="info-icon" aria-hidden="true">i</span></legend>
+                <button class="dropdown-field" type="button" aria-haspopup="listbox" aria-expanded="false"><span>Ethiopia</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 7.5 5 5 5-5" /></svg></button>
+                <p class="field-helper">Origin can influence a coffee’s characteristic flavors.</p>
+              </fieldset>
+
+              <fieldset class="lot-section">
+                <legend class="lot-heading">Available coffee lots</legend>
+                <div class="lot-group">
+                  <label class="lot-card lot-card--selected">
+                    <span class="lot-copy"><strong>Ethiopia — Lot A</strong><span class="lot-meta"><span class="bean-badge">Arabica</span> Sidama · Washed</span><span class="lot-note">Often fruity, citrusy</span></span>
+                    <input class="radio-input" type="radio" name="lot-step-1" value="lot-a" checked />
+                    <span class="radio-control radio-control--selected" aria-hidden="true"></span>
+                  </label>
+                  <label class="lot-card">
+                    <span class="lot-copy"><strong>Ethiopia — Lot B</strong><span class="lot-meta"><span class="bean-badge">Arabica</span> Guji · Natural</span><span class="lot-note">Often berry, berry</span></span>
+                    <input class="radio-input" type="radio" name="lot-step-1" value="lot-b" />
+                    <span class="radio-control" aria-hidden="true"></span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <div class="price-row"><span>Estimated price</span><strong>390<span>₴</span></strong></div>
+              <button class="primary-button" type="button" data-builder-next>Continue <span aria-hidden="true">→</span></button>
+            </form>
+          </div>
+
+          <aside class="builder-preview" aria-label="Coffee blend preview">
+            <figure class="preview-image"><img src="assets/images/builder/coffee-preview.png" alt="A cup of coffee with illustrated coffee bean tasting notes" /></figure>
+            <div class="preview-description">
+              <div class="preview-attributes">
+                <div class="preview-attribute"><span class="preview-icon preview-icon--origin" aria-hidden="true"><img src="assets/icons/builder/origin.svg" width="24" height="24" alt="" /></span><span class="preview-label">Origin</span><strong>Ethiopia</strong></div>
+                <div class="preview-attribute"><span class="preview-icon preview-icon--processing" aria-hidden="true"><img src="assets/icons/builder/processing.svg" width="24" height="24" alt="" /></span><span class="preview-label">Processing</span><strong>Washed</strong></div>
+                <div class="preview-attribute"><span class="preview-icon preview-icon--roast" aria-hidden="true"><img src="assets/icons/builder/roast.svg" width="24" height="24" alt="" /></span><span class="preview-label">Roast</span><strong class="preview-unselected">Not selected</strong></div>
+              </div>
+              <section class="preview-section preview-section--placeholder"><h2>Blend composition</h2><p>Choose the blend steps to reveal your mix.</p></section>
+              <section class="preview-section preview-section--taste preview-section--placeholder"><h2>Estimated taste profile</h2><p>Complete the roast step to see your estimated taste profile.</p></section>
+            </div>
+          </aside>
+        </div>
+
+        <div class="mixora-seam" aria-hidden="true">
+          <svg viewBox="0 0 96 96" preserveAspectRatio="xMaxYMid slice"><use href="#builder-frame-seam" /></svg>
+          <svg viewBox="0 0 96 96" preserveAspectRatio="xMaxYMid slice"><use href="#builder-frame-seam" /></svg>
+        </div>
+
+        <section class="builder-faq" aria-labelledby="faq-01-title">
+          <div class="faq-panel">
+            <header class="faq-heading"><p class="faq-eyebrow">GOOD QUESTIONS, BETTER COFFEE</p><h2 id="faq-01-title">Spill the <span>beans</span></h2></header>
+            <div class="faq-group">
+              <details><summary>01. What's the difference between Arabica and Robusta?<span aria-hidden="true">⌄</span></summary></details>
+              <details><summary>02. How does coffee origin affect flavor?<span aria-hidden="true">⌄</span></summary></details>
+              <details><summary>03. What's the difference between washed and natural processing?<span aria-hidden="true">⌄</span></summary></details>
+              <details><summary>04. What exactly is a coffee lot?<span aria-hidden="true">⌄</span></summary></details>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section class="builder-step" id="step-02" data-builder-step="2" aria-labelledby="step-02-title" hidden>
+        <div class="builder-shell builder-shell--965">
+          <div class="builder-column-guide" aria-hidden="true">
+            <svg viewBox="0 0 96 48"><use href="#builder-frame-column-corners" /></svg>
+            <svg viewBox="0 0 96 48"><use href="#builder-frame-column-corners" /></svg>
+          </div>
+          <div class="builder-form">
+            <header class="builder-title-block"><p class="builder-eyebrow">STEP 02 OF 05</p><h1 class="builder-title" id="step-02-title">Make it your mix</h1><p class="builder-description">Keep your selected coffee or combine it with another origin.</p></header>
+            <form class="builder-form-content builder-form-content--step2" action="#" method="post" aria-label="Make your blend">
+              <fieldset class="blend-type-section">
+                <legend class="field-heading-row"><span class="field-heading">Blend type</span><span class="info-icon" aria-hidden="true">i</span></legend>
+                <div class="blend-options">
+                  <label class="blend-card"><input type="radio" name="blend-type" value="single-origin" /><strong>Single origin</strong><span>One coffee, pure character.</span></label>
+                  <label class="blend-card blend-card--selected"><input type="radio" name="blend-type" value="custom-blend" checked /><strong>Custom blend</strong><span>Mix beans for your own notes.</span></label>
+                </div>
+              </fieldset>
+
+              <fieldset class="lot-section lot-section--step2">
+                <legend class="lot-heading lot-heading--compact">Choose a second coffee lot</legend>
+                <div class="lot-group lot-group--step2">
+                  <label class="lot-card lot-card--step2 lot-card--selected"><span class="lot-copy"><strong>Brazil</strong><span class="lot-meta"><span class="bean-badge">Arabica</span> Chocolate, nutty</span></span><input class="radio-input" type="radio" name="lot-step-2" value="brazil" checked /><span class="radio-control radio-control--selected" aria-hidden="true"></span></label>
+                  <label class="lot-card lot-card--step2"><span class="lot-copy"><strong>Colombia</strong><span class="lot-meta"><span class="bean-badge">Arabica</span> Caramel, citrus</span></span><input class="radio-input" type="radio" name="lot-step-2" value="colombia" /><span class="radio-control" aria-hidden="true"></span></label>
+                </div>
+                <p class="field-helper">Suggested combinations based on your coffee lot.</p>
+              </fieldset>
+
+              <fieldset class="ratio-section">
+                <legend class="ratio-heading"><span>Blend ratio</span><strong>60% / 40%</strong></legend>
+                <input class="ratio-input" type="range" min="0" max="100" value="60" aria-label="Ethiopia blend percentage" />
+              </fieldset>
+
+              <div class="price-row price-row--step2"><span>Estimated price</span><strong>390<span>₴</span></strong></div>
+              <div class="button-row"><button class="secondary-button" type="button" data-builder-back>← Back</button><button class="primary-button" type="button" data-builder-next>Continue <span aria-hidden="true">→</span></button></div>
+            </form>
+          </div>
+
+          <aside class="builder-preview" aria-label="Coffee blend preview">
+            <figure class="preview-image"><img src="assets/images/builder/coffee-preview.png" alt="A cup of coffee with illustrated coffee bean tasting notes" /></figure>
+            <div class="preview-description preview-description--965">
+              <div class="preview-attributes">
+                <div class="preview-attribute"><span class="preview-icon preview-icon--origin" aria-hidden="true"><img src="assets/icons/builder/origin.svg" width="24" height="24" alt="" /></span><span class="preview-label">Origin</span><strong>Ethiopia + Brazil</strong></div>
+                <div class="preview-attribute"><span class="preview-icon preview-icon--processing" aria-hidden="true"><img src="assets/icons/builder/processing.svg" width="24" height="24" alt="" /></span><span class="preview-label">Processing</span><strong>Washed + Natural</strong></div>
+                <div class="preview-attribute"><span class="preview-icon preview-icon--roast" aria-hidden="true"><img src="assets/icons/builder/roast.svg" width="24" height="24" alt="" /></span><span class="preview-label">Roast</span><strong class="preview-unselected">Not selected</strong></div>
+              </div>
+              <section class="preview-section preview-section--composition-populated"><div class="composition-heading"><h2>Blend composition</h2><span>100%</span></div><div class="composition-bars" aria-hidden="true"><span></span><span></span></div><div class="composition-lots"><div><strong>Ethiopia — Lot A</strong><span>60%</span></div><div><strong>Brazil</strong><span>40%</span></div></div></section>
+              <section class="preview-section preview-section--taste preview-section--placeholder"><h2>Estimated taste profile</h2><p>Complete the roast step to see your estimated taste profile.</p></section>
+            </div>
+          </aside>
+        </div>
+
+        <div class="mixora-seam" aria-hidden="true">
+          <svg viewBox="0 0 96 96" preserveAspectRatio="xMaxYMid slice"><use href="#builder-frame-seam" /></svg>
+          <svg viewBox="0 0 96 96" preserveAspectRatio="xMaxYMid slice"><use href="#builder-frame-seam" /></svg>
+        </div>
+
+        <section class="builder-faq" aria-labelledby="faq-02-title">
+          <div class="faq-panel">
+            <header class="faq-heading"><p class="faq-eyebrow">GOOD QUESTIONS, BETTER COFFEE</p><h2 id="faq-02-title">Spill the <span>beans</span></h2></header>
+            <div class="faq-group">
+              <details><summary>01. What's the difference between Single Origin and Custom Blend?<span aria-hidden="true">⌄</span></summary></details>
+              <details><summary>02. How does the blend ratio affect the taste?<span aria-hidden="true">⌄</span></summary></details>
+              <details><summary>03. How do I choose the right second coffee?<span aria-hidden="true">⌄</span></summary></details>
+              <details><summary>04. Is there a perfect blend ratio?<span aria-hidden="true">⌄</span></summary></details>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section class="builder-step" id="step-03" data-builder-step="3" aria-labelledby="step-03-title" hidden>
+        <div class="builder-shell builder-shell--960">
+          <div class="builder-column-guide" aria-hidden="true">
+            <svg viewBox="0 0 96 48"><use href="#builder-frame-column-corners" /></svg>
+            <svg viewBox="0 0 96 48"><use href="#builder-frame-column-corners" /></svg>
+          </div>
+          <div class="builder-form">
+            <header class="builder-title-block"><p class="builder-eyebrow">STEP 03 OF 05</p><h1 class="builder-title" id="step-03-title">Create your roast</h1><p class="builder-description">Choose how light or dark you'd like your coffee roasted.</p></header>
+            <form class="builder-form-content builder-form-content--step3" action="#" method="post" aria-label="Choose roast level">
+              <fieldset class="roast-section">
+                <legend class="field-heading-row"><span class="field-heading">Roast level</span><span class="info-icon" aria-hidden="true">i</span></legend>
+                <div class="roast-options">
+                  <label class="roast-card"><input type="radio" name="roast" value="light" /><span><strong>Light</strong><small>Bright &amp; fruity</small></span><span class="radio-control" aria-hidden="true"></span></label>
+                  <label class="roast-card roast-card--selected"><input type="radio" name="roast" value="medium" checked /><span><strong>Medium</strong><small>Smooth &amp; balanced</small></span><span class="radio-control radio-control--selected" aria-hidden="true"></span></label>
+                  <label class="roast-card"><input type="radio" name="roast" value="dark" /><span><strong>Dark</strong><small>Bold &amp; intense</small></span><span class="radio-control" aria-hidden="true"></span></label>
+                </div>
+              </fieldset>
+              <div class="step3-actions"><div class="price-row"><span>Estimated price</span><strong>390<span>₴</span></strong></div><div class="button-row"><button class="secondary-button" type="button" data-builder-back>← Back</button><button class="primary-button" type="button" data-builder-next>Continue <span aria-hidden="true">→</span></button></div></div>
+            </form>
+          </div>
+
+          <aside class="builder-preview" aria-label="Coffee blend preview">
+            <figure class="preview-image"><img src="assets/images/builder/coffee-preview.png" alt="A cup of coffee with illustrated coffee bean tasting notes" /></figure>
+            <div class="preview-description preview-description--960">
+              <div class="preview-attributes">
+                <div class="preview-attribute"><span class="preview-icon preview-icon--origin" aria-hidden="true"><img src="assets/icons/builder/origin.svg" width="24" height="24" alt="" /></span><span class="preview-label">Origin</span><strong>Ethiopia + Brazil</strong></div>
+                <div class="preview-attribute"><span class="preview-icon preview-icon--processing" aria-hidden="true"><img src="assets/icons/builder/processing.svg" width="24" height="24" alt="" /></span><span class="preview-label">Processing</span><strong>Washed + Natural</strong></div>
+                <div class="preview-attribute"><span class="preview-icon preview-icon--roast" aria-hidden="true"><img src="assets/icons/builder/roast.svg" width="24" height="24" alt="" /></span><span class="preview-label">Roast</span><strong>Medium</strong></div>
+              </div>
+              <section class="preview-section preview-section--composition-populated"><div class="composition-heading"><h2>Blend composition</h2><span>100%</span></div><div class="composition-bars" aria-hidden="true"><span></span><span></span></div><div class="composition-lots"><div><strong>Ethiopia — Lot A</strong><span>60%</span></div><div><strong>Brazil</strong><span>40%</span></div></div></section>
+              <section class="preview-section preview-section--taste-populated">
+                <h2>Taste profile</h2>
+                <div class="taste-bars">
+                  <div class="taste-row"><span>Acidity</span><div class="taste-bar"><i class="active"></i><i class="active"></i><i class="active"></i><i></i><i></i></div></div>
+                  <div class="taste-row"><span>Sweetness</span><div class="taste-bar"><i class="active"></i><i class="active"></i><i class="active"></i><i class="active"></i><i></i></div></div>
+                  <div class="taste-row"><span>Bitterness</span><div class="taste-bar"><i class="active"></i><i class="active"></i><i></i><i></i><i></i></div></div>
+                  <div class="taste-row"><span>Body</span><div class="taste-bar"><i class="active"></i><i class="active"></i><i class="active"></i><i></i><i></i></div></div>
+                </div>
+                <p>This profile is based on the selected coffee and roast.</p>
+              </section>
+            </div>
+          </aside>
+        </div>
+
+        <div class="mixora-seam" aria-hidden="true">
+          <svg viewBox="0 0 96 96" preserveAspectRatio="xMaxYMid slice"><use href="#builder-frame-seam" /></svg>
+          <svg viewBox="0 0 96 96" preserveAspectRatio="xMaxYMid slice"><use href="#builder-frame-seam" /></svg>
+        </div>
+
+        <section class="builder-faq" aria-labelledby="faq-03-title">
+          <div class="faq-panel">
+            <header class="faq-heading"><p class="faq-eyebrow">GOOD QUESTIONS, BETTER COFFEE</p><h2 id="faq-03-title">Spill the <span>beans</span></h2></header>
+            <div class="faq-group">
+              <details><summary>01. What's the difference between Light, Medium, and Dark roast?<span aria-hidden="true">⌄</span></summary></details>
+              <details><summary>02. Does a darker roast mean stronger coffee?<span aria-hidden="true">⌄</span></summary></details>
+              <details><summary>03. Which roast is best for espresso?<span aria-hidden="true">⌄</span></summary></details>
+              <details><summary>04. How does roasting affect the taste profile?<span aria-hidden="true">⌄</span></summary></details>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section class="builder-step" id="step-04" data-builder-step="4" aria-labelledby="step-04-title" hidden>
+        <div class="builder-shell builder-shell--1066">
+          <div class="builder-column-guide" aria-hidden="true">
+            <svg viewBox="0 0 96 48"><use href="#builder-frame-column-corners" /></svg>
+            <svg viewBox="0 0 96 48"><use href="#builder-frame-column-corners" /></svg>
+          </div>
+          <div class="builder-form">
+            <header class="builder-title-block"><p class="builder-eyebrow">STEP 04 OF 05</p><h1 class="builder-title" id="step-04-title">Choose your format</h1><p class="builder-description">Choose how you'd like your coffee prepared.</p></header>
+            <form class="builder-form-content builder-form-content--step4" action="#" method="post" aria-label="Choose format">
+              <div class="controls-group">
+                <fieldset class="format-section">
+                  <legend class="field-heading-row"><span class="field-heading">Coffee format</span><span class="info-icon" aria-hidden="true">i</span></legend>
+                  <div class="format-options">
+                    <label class="format-card"><input type="radio" name="format" value="whole-bean" /><span><strong>Whole bean</strong><small>Grind fresh at home</small></span><span class="radio-control" aria-hidden="true"></span></label>
+                    <label class="format-card format-card--selected"><input type="radio" name="format" value="ground-coffee" checked /><span><strong>Ground coffee</strong><small>Ground for your brewer</small></span><span class="radio-control radio-control--selected" aria-hidden="true"></span></label>
+                  </div>
+                </fieldset>
+                <fieldset class="brewing-section">
+                  <legend class="field-heading-row"><span class="field-heading">Brewing method</span><span class="info-icon" aria-hidden="true">i</span></legend>
+                  <button class="dropdown-field" type="button"><span>Espresso machine · Fine grind</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 7.5 5 5 5-5" /></svg></button>
+                  <p class="field-helper">Tell us how you brew. We'll select the appropriate grind size for your brewing method.</p>
+                </fieldset>
+                <fieldset class="package-section">
+                  <legend class="field-heading-row"><span class="field-heading">Package size</span><span class="info-icon" aria-hidden="true">i</span></legend>
+                  <div class="package-options">
+                    <label class="package-card package-card--selected"><input type="radio" name="package" value="250g" checked /><span class="package-image" aria-hidden="true"></span><span class="package-title"><strong>Small size</strong><span class="radio-control radio-control--selected" aria-hidden="true"></span></span><small>250g · 0.00₴</small></label>
+                    <label class="package-card"><input type="radio" name="package" value="500g" /><span class="package-image" aria-hidden="true"></span><span class="package-title"><strong>Medium size</strong><span class="radio-control" aria-hidden="true"></span></span><small>500g · 0.00₴</small></label>
+                    <label class="package-card"><input type="radio" name="package" value="1kg" /><span class="package-image" aria-hidden="true"></span><span class="package-title"><strong>Large size</strong><span class="radio-control" aria-hidden="true"></span></span><small>1kg · 0.00₴</small></label>
+                  </div>
+                </fieldset>
+              </div>
+              <div class="price-row price-row--step4"><span>Estimated price</span><strong>390<span>₴</span></strong></div>
+              <div class="button-row"><button class="secondary-button" type="button" data-builder-back>← Back</button><button class="primary-button" type="button" data-builder-next>Continue <span aria-hidden="true">→</span></button></div>
+            </form>
+          </div>
+
+          <aside class="builder-preview" aria-label="Coffee blend preview">
+            <figure class="preview-image"><img src="assets/images/builder/coffee-preview.png" alt="A cup of coffee with illustrated coffee bean tasting notes" /></figure>
+            <div class="preview-description preview-description--960">
+              <div class="preview-attributes">
+                <div class="preview-attribute"><span class="preview-icon preview-icon--origin" aria-hidden="true"><img src="assets/icons/builder/origin.svg" width="24" height="24" alt="" /></span><span class="preview-label">Origin</span><strong>Ethiopia + Brazil</strong></div>
+                <div class="preview-attribute"><span class="preview-icon preview-icon--processing" aria-hidden="true"><img src="assets/icons/builder/processing.svg" width="24" height="24" alt="" /></span><span class="preview-label">Processing</span><strong>Washed + Natural</strong></div>
+                <div class="preview-attribute"><span class="preview-icon preview-icon--roast" aria-hidden="true"><img src="assets/icons/builder/roast.svg" width="24" height="24" alt="" /></span><span class="preview-label">Roast</span><strong>Medium</strong></div>
+              </div>
+              <section class="preview-section preview-section--composition-populated"><div class="composition-heading"><h2>Blend composition</h2><span>100%</span></div><div class="composition-bars" aria-hidden="true"><span></span><span></span></div><div class="composition-lots"><div><strong>Ethiopia — Lot A</strong><span>60%</span></div><div><strong>Brazil</strong><span>40%</span></div></div></section>
+              <section class="preview-section preview-section--taste-populated">
+                <h2>Taste profile</h2>
+                <div class="taste-bars">
+                  <div class="taste-row"><span>Acidity</span><div class="taste-bar"><i class="active"></i><i class="active"></i><i class="active"></i><i></i><i></i></div></div>
+                  <div class="taste-row"><span>Sweetness</span><div class="taste-bar"><i class="active"></i><i class="active"></i><i class="active"></i><i class="active"></i><i></i></div></div>
+                  <div class="taste-row"><span>Bitterness</span><div class="taste-bar"><i class="active"></i><i class="active"></i><i></i><i></i><i></i></div></div>
+                  <div class="taste-row"><span>Body</span><div class="taste-bar"><i class="active"></i><i class="active"></i><i class="active"></i><i></i><i></i></div></div>
+                </div>
+                <p>This profile is based on the selected coffee and roast.</p>
+              </section>
+            </div>
+          </aside>
+        </div>
+
+        <div class="mixora-seam" aria-hidden="true">
+          <svg viewBox="0 0 96 96" preserveAspectRatio="xMaxYMid slice"><use href="#builder-frame-seam" /></svg>
+          <svg viewBox="0 0 96 96" preserveAspectRatio="xMaxYMid slice"><use href="#builder-frame-seam" /></svg>
+        </div>
+
+        <section class="builder-faq" aria-labelledby="faq-04-title">
+          <div class="faq-panel">
+            <header class="faq-heading"><p class="faq-eyebrow">GOOD QUESTIONS, BETTER COFFEE</p><h2 id="faq-04-title">Spill the <span>beans</span></h2></header>
+            <div class="faq-group">
+              <details><summary>01. Should I choose Whole Bean or Ground Coffee?<span aria-hidden="true">⌄</span></summary></details>
+              <details><summary>02. Why does the brewing method matter?<span aria-hidden="true">⌄</span></summary></details>
+              <details><summary>03. Which package size should I choose?<span aria-hidden="true">⌄</span></summary></details>
+              <details><summary>04. Will my coffee stay fresh after opening?<span aria-hidden="true">⌄</span></summary></details>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section class="builder-step" id="step-05" data-builder-step="5" aria-labelledby="step-05-title" hidden>
+        <div class="builder-shell builder-shell--1100">
+          <div class="builder-column-guide" aria-hidden="true">
+            <svg viewBox="0 0 96 48"><use href="#builder-frame-column-corners" /></svg>
+            <svg viewBox="0 0 96 48"><use href="#builder-frame-column-corners" /></svg>
+          </div>
+          <div class="builder-form">
+            <header class="builder-title-block"><p class="builder-eyebrow">STEP 05 OF 05</p><h1 class="builder-title" id="step-05-title">Your mix is ready!</h1><p class="builder-description">Review your custom coffee before adding it to your cart.</p></header>
+            <form class="builder-form-content builder-form-content--step5" action="#" method="post" aria-label="Review blend">
+              <fieldset class="name-section"><legend>Name your blend</legend><input class="name-input" type="text" value="My perfect mix" aria-label="Blend name" /><p class="field-helper">Give your coffee a unique name so you can leave the default one.</p></fieldset>
+              <div class="summary-region">
+                <section class="order-details"><h2>Order details</h2><dl><div><dt>Coffee format</dt><dd>Ground Coffee</dd></div><div><dt>Grind size</dt><dd>Fine</dd></div><div><dt>Brewing method</dt><dd>Espresso</dd></div><div><dt>Package size</dt><dd>Base size · 250g</dd></div></dl></section>
+                <section class="price-breakdown"><h2>Price breakdown</h2><dl><div><dt>Coffee beans</dt><dd>240₴</dd></div><div><dt>Roast level</dt><dd>+20 ₴</dd></div><div><dt>Blend type</dt><dd>+30 ₴</dd></div><div><dt>Coffee format</dt><dd>+10 ₴</dd></div><div><dt>Package size</dt><dd>+0 ₴</dd></div></dl></section>
+              </div>
+              <div class="total-actions"><div class="total-row"><span>Total Price</span><strong>400₴</strong></div><div class="button-row"><button class="secondary-button" type="button" data-builder-back>← Back</button><button class="primary-button" type="button">Add to cart</button></div></div>
+            </form>
+          </div>
+
+          <aside class="builder-preview builder-preview--step5" aria-label="Coffee blend preview">
+            <figure class="preview-image preview-image--step5"><img src="assets/images/builder/coffee-preview.png" alt="A cup of coffee with illustrated coffee bean tasting notes" /></figure>
+            <div class="preview-description preview-description--step5">
+              <div class="preview-attributes">
+                <div class="preview-attribute"><span class="preview-icon preview-icon--origin" aria-hidden="true"><img src="assets/icons/builder/origin.svg" width="24" height="24" alt="" /></span><span class="preview-label">Origin</span><strong>Ethiopia + Brazil</strong></div>
+                <div class="preview-attribute"><span class="preview-icon preview-icon--processing" aria-hidden="true"><img src="assets/icons/builder/processing.svg" width="24" height="24" alt="" /></span><span class="preview-label">Processing</span><strong>Washed + Natural</strong></div>
+                <div class="preview-attribute"><span class="preview-icon preview-icon--roast" aria-hidden="true"><img src="assets/icons/builder/roast.svg" width="24" height="24" alt="" /></span><span class="preview-label">Roast</span><strong>Medium</strong></div>
+              </div>
+              <section class="preview-section preview-section--composition-populated"><div class="composition-heading"><h2>Blend composition</h2><span>100%</span></div><div class="composition-bars" aria-hidden="true"><span></span><span></span></div><div class="composition-lots"><div><strong>Ethiopia — Lot A</strong><span>60%</span></div><div><strong>Brazil</strong><span>40%</span></div></div></section>
+              <section class="preview-section preview-section--taste-populated">
+                <h2>Taste profile</h2>
+                <div class="taste-bars">
+                  <div class="taste-row"><span>Acidity</span><div class="taste-bar"><i class="active"></i><i class="active"></i><i class="active"></i><i></i><i></i></div></div>
+                  <div class="taste-row"><span>Sweetness</span><div class="taste-bar"><i class="active"></i><i class="active"></i><i class="active"></i><i class="active"></i><i></i></div></div>
+                  <div class="taste-row"><span>Bitterness</span><div class="taste-bar"><i class="active"></i><i class="active"></i><i></i><i></i><i></i></div></div>
+                  <div class="taste-row"><span>Body</span><div class="taste-bar"><i class="active"></i><i class="active"></i><i class="active"></i><i></i><i></i></div></div>
+                </div>
+                <p>This profile is based on the selected coffee and roast.</p>
+              </section>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer id="contact" class="builder-footer" aria-label="Mixora footer">
+      <div class="mixora-seam" aria-hidden="true">
+        <svg viewBox="0 0 96 96" preserveAspectRatio="xMaxYMid slice"><use href="#builder-frame-seam" /></svg>
+        <svg viewBox="0 0 96 96" preserveAspectRatio="xMaxYMid slice"><use href="#builder-frame-seam" /></svg>
+      </div>
+      <div class="builder-footer-main">
+        <div class="footer-brand"><img src="assets/images/footer-logo.png" alt="Mixora" /><p>Made for your taste.</p></div>
+        <div class="footer-link-groups">
+          <nav aria-label="Explore"><h2>Explore</h2><a href="index.html#products">Shop Products</a><a href="#step-01">Create Your Mix</a><a href="index.html#about">About Us</a></nav>
+          <nav aria-label="Support"><h2>Support</h2><a href="contact.html">Contact Us</a><a href="contact.html">Shipping &amp; Returns</a><a href="contact.html">FAQ</a></nav>
+          <nav aria-label="Legal"><h2>Legal</h2><a href="#">Privacy Policy</a><a href="#">Terms of Service</a></nav>
+        </div>
+      </div>
+      <div class="mixora-hero-top builder-footer-transition" aria-hidden="true">
+        <svg class="hero-corner hero-corner-left" viewBox="0 0 48 48"><use href="#builder-frame-corner" /></svg>
+        <svg class="hero-corner hero-corner-right" viewBox="0 0 48 48"><use href="#builder-frame-corner" /></svg>
+      </div>
+      <div class="builder-footer-bottom"><span>© 2026 Mixora. All rights reserved.</span><a href="https://www.instagram.com/" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><img src="assets/icons/instagram.svg" alt="" /></a></div>
+    </footer>
+  </body>
+</html>
