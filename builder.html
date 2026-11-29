@@ -80,35 +80,32 @@
           <div class="builder-form">
             <header class="builder-title-block">
               <p class="builder-eyebrow">STEP 01 OF 05</p>
-              <h1 class="builder-title" id="step-01-title">Choose the <span>beans</span></h1>
+              <h1 class="builder-title" id="step-01-title" tabindex="-1">Choose the <span>beans</span></h1>
               <p class="builder-description">Select a coffee lot and explore its characteristics.</p>
             </header>
 
             <form class="builder-form-content" action="#" method="post" aria-label="Choose beans">
-              <fieldset class="field-section field-section--country">
-                <legend class="field-heading-row"><span class="field-heading">Country of origin</span><span class="info-icon" aria-hidden="true">i</span></legend>
-                <button class="dropdown-field" type="button" aria-haspopup="listbox" aria-expanded="false"><span>Ethiopia</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 7.5 5 5 5-5" /></svg></button>
+              <fieldset class="field-section field-section--country" aria-labelledby="country-of-origin-label">
+                <legend class="field-heading-row"><span class="field-heading" id="country-of-origin-label">Country of origin</span><span class="info-tooltip"><button class="info-icon" type="button" aria-label="About country of origin" aria-describedby="country-of-origin-help"><img src="assets/icons/builder/info.svg" width="32" height="32" alt="" /></button><span class="info-help" id="country-of-origin-help" role="tooltip">Coffee origin can influence the flavors you taste in the cup.</span></span></legend>
+                <div class="builder-dropdown" data-dropdown="country">
+                  <button class="dropdown-field" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="country-options" aria-labelledby="country-of-origin-label country-value"><span id="country-value">Ethiopia</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 7.5 5 5 5-5" /></svg></button>
+                  <div class="dropdown-options" id="country-options" role="listbox" aria-labelledby="country-of-origin-label" hidden>
+                    <button class="dropdown-option" type="button" role="option" tabindex="-1" data-value="brazil" aria-selected="false">Brazil</button>
+                    <button class="dropdown-option" type="button" role="option" tabindex="-1" data-value="colombia" aria-selected="false">Colombia</button>
+                    <button class="dropdown-option" type="button" role="option" tabindex="-1" data-value="ethiopia" aria-selected="true">Ethiopia</button>
+                  </div>
+                </div>
                 <p class="field-helper">Origin can influence a coffee’s characteristic flavors.</p>
               </fieldset>
 
               <fieldset class="lot-section">
                 <legend class="lot-heading">Available coffee lots</legend>
-                <div class="lot-group">
-                  <label class="lot-card lot-card--selected">
-                    <span class="lot-copy"><strong>Ethiopia — Lot A</strong><span class="lot-meta"><span class="bean-badge">Arabica</span> Sidama · Washed</span><span class="lot-note">Often fruity, citrusy</span></span>
-                    <input class="radio-input" type="radio" name="lot-step-1" value="lot-a" checked />
-                    <span class="radio-control radio-control--selected" aria-hidden="true"></span>
-                  </label>
-                  <label class="lot-card">
-                    <span class="lot-copy"><strong>Ethiopia — Lot B</strong><span class="lot-meta"><span class="bean-badge">Arabica</span> Guji · Natural</span><span class="lot-note">Often berry, berry</span></span>
-                    <input class="radio-input" type="radio" name="lot-step-1" value="lot-b" />
-                    <span class="radio-control" aria-hidden="true"></span>
-                  </label>
-                </div>
+                <div class="lot-group"></div>
               </fieldset>
 
-              <div class="price-row"><span>Estimated price</span><strong>390<span>₴</span></strong></div>
-              <button class="primary-button" type="button" data-builder-next>Continue <span aria-hidden="true">→</span></button>
+              <div class="price-row"><span>Estimated price</span><strong data-price="estimate" aria-live="polite">—</strong></div>
+              <button class="primary-button shadow-none transition-[transform,translate,box-shadow] duration-200 ease-out hover:-translate-y-[4px] hover:shadow-[0_6px_0_#C9C2BD] active:translate-y-[3px] active:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FC4696] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:translate-y-0" type="submit" data-builder-next>Continue <span aria-hidden="true">→</span></button>
+              <p class="step-error" role="alert"></p>
             </form>
           </div>
 
@@ -135,10 +132,10 @@
           <div class="faq-panel">
             <header class="faq-heading"><p class="faq-eyebrow">GOOD QUESTIONS, BETTER COFFEE</p><h2 id="faq-01-title">Spill the <span>beans</span></h2></header>
             <div class="faq-group">
-              <details><summary>01. What's the difference between Arabica and Robusta?<span aria-hidden="true">⌄</span></summary></details>
-              <details><summary>02. How does coffee origin affect flavor?<span aria-hidden="true">⌄</span></summary></details>
-              <details><summary>03. What's the difference between washed and natural processing?<span aria-hidden="true">⌄</span></summary></details>
-              <details><summary>04. What exactly is a coffee lot?<span aria-hidden="true">⌄</span></summary></details>
+              <details><summary>01. What's the difference between Arabica and Robusta?<span aria-hidden="true">⌄</span></summary><p>Arabica often has a sweeter, more aromatic cup. Robusta typically has more caffeine and a stronger, more bitter taste.</p></details>
+              <details><summary>02. How does coffee origin affect flavor?<span aria-hidden="true">⌄</span></summary><p>Climate, elevation, and growing conditions can affect which flavors stand out in a coffee.</p></details>
+              <details><summary>03. What's the difference between washed and natural processing?<span aria-hidden="true">⌄</span></summary><p>Washed coffees have the fruit removed before drying. Natural coffees dry inside the fruit, which can bring out fruitier flavors.</p></details>
+              <details><summary>04. What exactly is a coffee lot?<span aria-hidden="true">⌄</span></summary><p>A lot is a batch of coffee that shares growing or processing characteristics.</p></details>
             </div>
           </div>
         </section>
@@ -151,32 +148,31 @@
             <svg viewBox="0 0 96 48"><use href="#builder-frame-column-corners" /></svg>
           </div>
           <div class="builder-form">
-            <header class="builder-title-block"><p class="builder-eyebrow">STEP 02 OF 05</p><h1 class="builder-title" id="step-02-title">Make it your mix</h1><p class="builder-description">Keep your selected coffee or combine it with another origin.</p></header>
+            <header class="builder-title-block"><p class="builder-eyebrow">STEP 02 OF 05</p><h1 class="builder-title" id="step-02-title" tabindex="-1">Make it <span>your mix</span></h1><p class="builder-description">Keep your selected coffee or combine it with another origin.</p></header>
             <form class="builder-form-content builder-form-content--step2" action="#" method="post" aria-label="Make your blend">
-              <fieldset class="blend-type-section">
-                <legend class="field-heading-row"><span class="field-heading">Blend type</span><span class="info-icon" aria-hidden="true">i</span></legend>
+              <fieldset class="blend-type-section" aria-labelledby="blend-type-label">
+                <legend class="field-heading-row"><span class="field-heading" id="blend-type-label">Blend type</span><span class="info-tooltip"><button class="info-icon" type="button" aria-label="About blend type" aria-describedby="blend-type-help"><img src="assets/icons/builder/info.svg" width="32" height="32" alt="" /></button><span class="info-help" id="blend-type-help" role="tooltip">Use one coffee lot for single origin, or combine two different lots in a custom blend.</span></span></legend>
                 <div class="blend-options">
                   <label class="blend-card"><input type="radio" name="blend-type" value="single-origin" /><strong>Single origin</strong><span>One coffee, pure character.</span></label>
-                  <label class="blend-card blend-card--selected"><input type="radio" name="blend-type" value="custom-blend" checked /><strong>Custom blend</strong><span>Mix beans for your own notes.</span></label>
+                  <label class="blend-card"><input type="radio" name="blend-type" value="custom-blend" checked /><strong>Custom blend</strong><span>Mix beans for your own notes.</span></label>
                 </div>
               </fieldset>
 
-              <fieldset class="lot-section lot-section--step2">
+              <fieldset class="lot-section lot-section--step2" data-custom-blend>
                 <legend class="lot-heading lot-heading--compact">Choose a second coffee lot</legend>
-                <div class="lot-group lot-group--step2">
-                  <label class="lot-card lot-card--step2 lot-card--selected"><span class="lot-copy"><strong>Brazil</strong><span class="lot-meta"><span class="bean-badge">Arabica</span> Chocolate, nutty</span></span><input class="radio-input" type="radio" name="lot-step-2" value="brazil" checked /><span class="radio-control radio-control--selected" aria-hidden="true"></span></label>
-                  <label class="lot-card lot-card--step2"><span class="lot-copy"><strong>Colombia</strong><span class="lot-meta"><span class="bean-badge">Arabica</span> Caramel, citrus</span></span><input class="radio-input" type="radio" name="lot-step-2" value="colombia" /><span class="radio-control" aria-hidden="true"></span></label>
-                </div>
+                <div class="lot-group lot-group--step2"></div>
                 <p class="field-helper">Suggested combinations based on your coffee lot.</p>
               </fieldset>
 
-              <fieldset class="ratio-section">
+              <fieldset class="ratio-section" data-custom-blend>
                 <legend class="ratio-heading"><span>Blend ratio</span><strong>60% / 40%</strong></legend>
-                <input class="ratio-input" type="range" min="0" max="100" value="60" aria-label="Ethiopia blend percentage" />
+                <input class="ratio-input" type="range" min="1" max="99" value="60" aria-label="Ethiopia blend percentage" aria-valuetext="Ethiopia 60%, Brazil 40%" />
+                <div class="ratio-endpoints" aria-hidden="true"><span>Ethiopia</span><span>Brazil</span></div>
               </fieldset>
 
-              <div class="price-row price-row--step2"><span>Estimated price</span><strong>390<span>₴</span></strong></div>
-              <div class="button-row"><button class="secondary-button" type="button" data-builder-back>← Back</button><button class="primary-button" type="button" data-builder-next>Continue <span aria-hidden="true">→</span></button></div>
+              <div class="price-row price-row--step2"><span>Estimated price</span><strong data-price="estimate" aria-live="polite">—</strong></div>
+              <div class="button-row"><button class="secondary-button shadow-none transition-[transform,translate,box-shadow] duration-200 ease-out hover:-translate-y-[4px] hover:shadow-[0_6px_0_#C9C2BD] active:translate-y-[3px] active:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FC4696] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:translate-y-0" type="button" data-builder-back>← Back</button><button class="primary-button shadow-none transition-[transform,translate,box-shadow] duration-200 ease-out hover:-translate-y-[4px] hover:shadow-[0_6px_0_#C9C2BD] active:translate-y-[3px] active:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FC4696] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:translate-y-0" type="submit" data-builder-next>Continue <span aria-hidden="true">→</span></button></div>
+              <p class="step-error" role="alert"></p>
             </form>
           </div>
 
@@ -203,10 +199,10 @@
           <div class="faq-panel">
             <header class="faq-heading"><p class="faq-eyebrow">GOOD QUESTIONS, BETTER COFFEE</p><h2 id="faq-02-title">Spill the <span>beans</span></h2></header>
             <div class="faq-group">
-              <details><summary>01. What's the difference between Single Origin and Custom Blend?<span aria-hidden="true">⌄</span></summary></details>
-              <details><summary>02. How does the blend ratio affect the taste?<span aria-hidden="true">⌄</span></summary></details>
-              <details><summary>03. How do I choose the right second coffee?<span aria-hidden="true">⌄</span></summary></details>
-              <details><summary>04. Is there a perfect blend ratio?<span aria-hidden="true">⌄</span></summary></details>
+              <details><summary>01. What's the difference between Single Origin and Custom Blend?<span aria-hidden="true">⌄</span></summary><p>Single Origin uses one lot. Custom Blend combines two lots in a ratio you choose.</p></details>
+              <details><summary>02. How does the blend ratio affect the taste?<span aria-hidden="true">⌄</span></summary><p>Increasing one lot’s share generally makes its characteristics more prominent in the blend.</p></details>
+              <details><summary>03. How do I choose the right second coffee?<span aria-hidden="true">⌄</span></summary><p>Look for a coffee with notes that complement your first lot, such as a nutty coffee alongside a fruitier one.</p></details>
+              <details><summary>04. Is there a perfect blend ratio?<span aria-hidden="true">⌄</span></summary><p>Start with the lot you want to feature, then adjust the balance to suit your taste.</p></details>
             </div>
           </div>
         </section>
@@ -219,17 +215,18 @@
             <svg viewBox="0 0 96 48"><use href="#builder-frame-column-corners" /></svg>
           </div>
           <div class="builder-form">
-            <header class="builder-title-block"><p class="builder-eyebrow">STEP 03 OF 05</p><h1 class="builder-title" id="step-03-title">Create your roast</h1><p class="builder-description">Choose how light or dark you'd like your coffee roasted.</p></header>
+            <header class="builder-title-block"><p class="builder-eyebrow">STEP 03 OF 05</p><h1 class="builder-title" id="step-03-title" tabindex="-1">Create your <span>roast</span></h1><p class="builder-description">Choose how light or dark you'd like your coffee roasted.</p></header>
             <form class="builder-form-content builder-form-content--step3" action="#" method="post" aria-label="Choose roast level">
-              <fieldset class="roast-section">
-                <legend class="field-heading-row"><span class="field-heading">Roast level</span><span class="info-icon" aria-hidden="true">i</span></legend>
+              <fieldset class="roast-section" aria-labelledby="roast-level-label">
+                <legend class="field-heading-row"><span class="field-heading" id="roast-level-label">Roast level</span><span class="info-tooltip"><button class="info-icon" type="button" aria-label="About roast level" aria-describedby="roast-level-help"><img src="assets/icons/builder/info.svg" width="32" height="32" alt="" /></button><span class="info-help" id="roast-level-help" role="tooltip">Lighter roasts retain more of the bean’s character. Darker roasts bring out more roasted flavors.</span></span></legend>
                 <div class="roast-options">
                   <label class="roast-card"><input type="radio" name="roast" value="light" /><span><strong>Light</strong><small>Bright &amp; fruity</small></span><span class="radio-control" aria-hidden="true"></span></label>
-                  <label class="roast-card roast-card--selected"><input type="radio" name="roast" value="medium" checked /><span><strong>Medium</strong><small>Smooth &amp; balanced</small></span><span class="radio-control radio-control--selected" aria-hidden="true"></span></label>
+                  <label class="roast-card"><input type="radio" name="roast" value="medium" /><span><strong>Medium</strong><small>Smooth &amp; balanced</small></span><span class="radio-control" aria-hidden="true"></span></label>
                   <label class="roast-card"><input type="radio" name="roast" value="dark" /><span><strong>Dark</strong><small>Bold &amp; intense</small></span><span class="radio-control" aria-hidden="true"></span></label>
                 </div>
               </fieldset>
-              <div class="step3-actions"><div class="price-row"><span>Estimated price</span><strong>390<span>₴</span></strong></div><div class="button-row"><button class="secondary-button" type="button" data-builder-back>← Back</button><button class="primary-button" type="button" data-builder-next>Continue <span aria-hidden="true">→</span></button></div></div>
+              <div class="step3-actions"><div class="price-row"><span>Estimated price</span><strong data-price="estimate" aria-live="polite">—</strong></div><div class="button-row"><button class="secondary-button shadow-none transition-[transform,translate,box-shadow] duration-200 ease-out hover:-translate-y-[4px] hover:shadow-[0_6px_0_#C9C2BD] active:translate-y-[3px] active:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FC4696] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:translate-y-0" type="button" data-builder-back>← Back</button><button class="primary-button shadow-none transition-[transform,translate,box-shadow] duration-200 ease-out hover:-translate-y-[4px] hover:shadow-[0_6px_0_#C9C2BD] active:translate-y-[3px] active:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FC4696] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:translate-y-0" type="submit" data-builder-next>Continue <span aria-hidden="true">→</span></button></div></div>
+              <p class="step-error" role="alert"></p>
             </form>
           </div>
 
@@ -242,7 +239,8 @@
                 <div class="preview-attribute"><span class="preview-icon preview-icon--roast" aria-hidden="true"><img src="assets/icons/builder/roast.svg" width="24" height="24" alt="" /></span><span class="preview-label">Roast</span><strong>Medium</strong></div>
               </div>
               <section class="preview-section preview-section--composition-populated"><div class="composition-heading"><h2>Blend composition</h2><span>100%</span></div><div class="composition-bars" aria-hidden="true"><span></span><span></span></div><div class="composition-lots"><div><strong>Ethiopia — Lot A</strong><span>60%</span></div><div><strong>Brazil</strong><span>40%</span></div></div></section>
-              <section class="preview-section preview-section--taste-populated">
+              <section class="preview-section preview-section--taste preview-section--placeholder"><h2>Estimated taste profile</h2><p>Choose a roast level to see your estimated taste profile.</p></section>
+              <section class="preview-section preview-section--taste-populated" hidden>
                 <h2>Taste profile</h2>
                 <div class="taste-bars">
                   <div class="taste-row"><span>Acidity</span><div class="taste-bar"><i class="active"></i><i class="active"></i><i class="active"></i><i></i><i></i></div></div>
@@ -250,7 +248,7 @@
                   <div class="taste-row"><span>Bitterness</span><div class="taste-bar"><i class="active"></i><i class="active"></i><i></i><i></i><i></i></div></div>
                   <div class="taste-row"><span>Body</span><div class="taste-bar"><i class="active"></i><i class="active"></i><i class="active"></i><i></i><i></i></div></div>
                 </div>
-                <p>This profile is based on the selected coffee and roast.</p>
+                <p>Illustrative estimate based on roast level.</p>
               </section>
             </div>
           </aside>
@@ -265,10 +263,10 @@
           <div class="faq-panel">
             <header class="faq-heading"><p class="faq-eyebrow">GOOD QUESTIONS, BETTER COFFEE</p><h2 id="faq-03-title">Spill the <span>beans</span></h2></header>
             <div class="faq-group">
-              <details><summary>01. What's the difference between Light, Medium, and Dark roast?<span aria-hidden="true">⌄</span></summary></details>
-              <details><summary>02. Does a darker roast mean stronger coffee?<span aria-hidden="true">⌄</span></summary></details>
-              <details><summary>03. Which roast is best for espresso?<span aria-hidden="true">⌄</span></summary></details>
-              <details><summary>04. How does roasting affect the taste profile?<span aria-hidden="true">⌄</span></summary></details>
+              <details><summary>01. What's the difference between Light, Medium, and Dark roast?<span aria-hidden="true">⌄</span></summary><p>Light roasts often retain brighter flavors. Medium roasts balance those flavors with roast notes. Dark roasts bring out more toasted flavors.</p></details>
+              <details><summary>02. Does a darker roast mean stronger coffee?<span aria-hidden="true">⌄</span></summary><p>A darker roast can taste stronger. The coffee-to-water ratio and brewing method also affect perceived strength.</p></details>
+              <details><summary>03. Which roast is best for espresso?<span aria-hidden="true">⌄</span></summary><p>Medium roast is a common starting point. Choose light for a brighter cup or dark for more pronounced roast flavors.</p></details>
+              <details><summary>04. How does roasting affect the taste profile?<span aria-hidden="true">⌄</span></summary><p>As roasting progresses, some origin flavors soften and toasted flavors and bitterness can become more noticeable.</p></details>
             </div>
           </div>
         </section>
@@ -281,32 +279,40 @@
             <svg viewBox="0 0 96 48"><use href="#builder-frame-column-corners" /></svg>
           </div>
           <div class="builder-form">
-            <header class="builder-title-block"><p class="builder-eyebrow">STEP 04 OF 05</p><h1 class="builder-title" id="step-04-title">Choose your format</h1><p class="builder-description">Choose how you'd like your coffee prepared.</p></header>
+            <header class="builder-title-block"><p class="builder-eyebrow">STEP 04 OF 05</p><h1 class="builder-title" id="step-04-title" tabindex="-1">Choose your <span>format</span></h1><p class="builder-description">Choose how you'd like your coffee prepared.</p></header>
             <form class="builder-form-content builder-form-content--step4" action="#" method="post" aria-label="Choose format">
               <div class="controls-group">
-                <fieldset class="format-section">
-                  <legend class="field-heading-row"><span class="field-heading">Coffee format</span><span class="info-icon" aria-hidden="true">i</span></legend>
+                <fieldset class="format-section" aria-labelledby="coffee-format-label">
+                  <legend class="field-heading-row"><span class="field-heading" id="coffee-format-label">Coffee format</span><span class="info-tooltip"><button class="info-icon" type="button" aria-label="About coffee format" aria-describedby="coffee-format-help"><img src="assets/icons/builder/info.svg" width="32" height="32" alt="" /></button><span class="info-help" id="coffee-format-help" role="tooltip">Choose whole beans to grind at home or ground coffee prepared for your brewer.</span></span></legend>
                   <div class="format-options">
                     <label class="format-card"><input type="radio" name="format" value="whole-bean" /><span><strong>Whole bean</strong><small>Grind fresh at home</small></span><span class="radio-control" aria-hidden="true"></span></label>
-                    <label class="format-card format-card--selected"><input type="radio" name="format" value="ground-coffee" checked /><span><strong>Ground coffee</strong><small>Ground for your brewer</small></span><span class="radio-control radio-control--selected" aria-hidden="true"></span></label>
+                    <label class="format-card"><input type="radio" name="format" value="ground-coffee" checked /><span><strong>Ground coffee</strong><small>Ground for your brewer</small></span><span class="radio-control" aria-hidden="true"></span></label>
                   </div>
                 </fieldset>
-                <fieldset class="brewing-section">
-                  <legend class="field-heading-row"><span class="field-heading">Brewing method</span><span class="info-icon" aria-hidden="true">i</span></legend>
-                  <button class="dropdown-field" type="button"><span>Espresso machine · Fine grind</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 7.5 5 5 5-5" /></svg></button>
-                  <p class="field-helper">Tell us how you brew. We'll select the appropriate grind size for your brewing method.</p>
+                <fieldset class="brewing-section" aria-labelledby="brewing-method-label" hidden disabled>
+                  <legend class="field-heading-row"><span class="field-heading" id="brewing-method-label">Brewing method</span><span class="info-tooltip"><button class="info-icon" type="button" aria-label="About brewing method" aria-describedby="brewing-method-help"><img src="assets/icons/builder/info.svg" width="32" height="32" alt="" /></button><span class="info-help" id="brewing-method-help" role="tooltip">Choose the brewer you plan to use. The grind size shown is a guide for grinding your beans at home.</span></span></legend>
+                  <div class="builder-dropdown" data-dropdown="brewing">
+                    <button class="dropdown-field" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="brewing-options" aria-labelledby="brewing-method-label brewing-value"><span id="brewing-value">Espresso machine · Fine grind</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 7.5 5 5 5-5" /></svg></button>
+                    <div class="dropdown-options" id="brewing-options" role="listbox" aria-labelledby="brewing-method-label" hidden>
+                      <button class="dropdown-option" type="button" role="option" tabindex="-1" data-value="espresso" aria-selected="true">Espresso machine · Fine grind</button>
+                      <button class="dropdown-option" type="button" role="option" tabindex="-1" data-value="pour-over" aria-selected="false">Pour-over · Medium grind</button>
+                      <button class="dropdown-option" type="button" role="option" tabindex="-1" data-value="french-press" aria-selected="false">French press · Coarse grind</button>
+                    </div>
+                  </div>
+                  <p class="field-helper">Choose how you brew to see a suggested grind size.</p>
                 </fieldset>
-                <fieldset class="package-section">
-                  <legend class="field-heading-row"><span class="field-heading">Package size</span><span class="info-icon" aria-hidden="true">i</span></legend>
+                <fieldset class="package-section" aria-labelledby="package-size-label">
+                  <legend class="field-heading-row"><span class="field-heading" id="package-size-label">Package size</span><span class="info-tooltip"><button class="info-icon" type="button" aria-label="About package size" aria-describedby="package-size-help"><img src="assets/icons/builder/info.svg" width="32" height="32" alt="" /></button><span class="info-help" id="package-size-help" role="tooltip">Choose 250g, 500g, or 1000g.</span></span></legend>
                   <div class="package-options">
-                    <label class="package-card package-card--selected"><input type="radio" name="package" value="250g" checked /><span class="package-image" aria-hidden="true"></span><span class="package-title"><strong>Small size</strong><span class="radio-control radio-control--selected" aria-hidden="true"></span></span><small>250g · 0.00₴</small></label>
-                    <label class="package-card"><input type="radio" name="package" value="500g" /><span class="package-image" aria-hidden="true"></span><span class="package-title"><strong>Medium size</strong><span class="radio-control" aria-hidden="true"></span></span><small>500g · 0.00₴</small></label>
-                    <label class="package-card"><input type="radio" name="package" value="1kg" /><span class="package-image" aria-hidden="true"></span><span class="package-title"><strong>Large size</strong><span class="radio-control" aria-hidden="true"></span></span><small>1kg · 0.00₴</small></label>
+                    <label class="package-card"><input type="radio" name="package" value="250g" checked /><span class="package-image" aria-hidden="true"></span><span class="package-copy"><span class="package-title"><strong>Small size</strong><span class="radio-control" aria-hidden="true"></span></span><small>250g<span data-package-price></span></small></span></label>
+                    <label class="package-card"><input type="radio" name="package" value="500g" /><span class="package-image" aria-hidden="true"></span><span class="package-copy"><span class="package-title"><strong>Medium size</strong><span class="radio-control" aria-hidden="true"></span></span><small>500g<span data-package-price></span></small></span></label>
+                    <label class="package-card"><input type="radio" name="package" value="1000g" /><span class="package-image" aria-hidden="true"></span><span class="package-copy"><span class="package-title"><strong>Large size</strong><span class="radio-control" aria-hidden="true"></span></span><small>1000g<span data-package-price></span></small></span></label>
                   </div>
                 </fieldset>
               </div>
-              <div class="price-row price-row--step4"><span>Estimated price</span><strong>390<span>₴</span></strong></div>
-              <div class="button-row"><button class="secondary-button" type="button" data-builder-back>← Back</button><button class="primary-button" type="button" data-builder-next>Continue <span aria-hidden="true">→</span></button></div>
+              <div class="price-row price-row--step4"><span>Estimated price</span><strong data-price="estimate" aria-live="polite">—</strong></div>
+              <div class="button-row"><button class="secondary-button shadow-none transition-[transform,translate,box-shadow] duration-200 ease-out hover:-translate-y-[4px] hover:shadow-[0_6px_0_#C9C2BD] active:translate-y-[3px] active:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FC4696] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:translate-y-0" type="button" data-builder-back>← Back</button><button class="primary-button shadow-none transition-[transform,translate,box-shadow] duration-200 ease-out hover:-translate-y-[4px] hover:shadow-[0_6px_0_#C9C2BD] active:translate-y-[3px] active:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FC4696] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:translate-y-0" type="submit" data-builder-next>Continue <span aria-hidden="true">→</span></button></div>
+              <p class="step-error" role="alert"></p>
             </form>
           </div>
 
@@ -319,7 +325,8 @@
                 <div class="preview-attribute"><span class="preview-icon preview-icon--roast" aria-hidden="true"><img src="assets/icons/builder/roast.svg" width="24" height="24" alt="" /></span><span class="preview-label">Roast</span><strong>Medium</strong></div>
               </div>
               <section class="preview-section preview-section--composition-populated"><div class="composition-heading"><h2>Blend composition</h2><span>100%</span></div><div class="composition-bars" aria-hidden="true"><span></span><span></span></div><div class="composition-lots"><div><strong>Ethiopia — Lot A</strong><span>60%</span></div><div><strong>Brazil</strong><span>40%</span></div></div></section>
-              <section class="preview-section preview-section--taste-populated">
+              <section class="preview-section preview-section--taste preview-section--placeholder"><h2>Estimated taste profile</h2><p>Choose a roast level to see your estimated taste profile.</p></section>
+              <section class="preview-section preview-section--taste-populated" hidden>
                 <h2>Taste profile</h2>
                 <div class="taste-bars">
                   <div class="taste-row"><span>Acidity</span><div class="taste-bar"><i class="active"></i><i class="active"></i><i class="active"></i><i></i><i></i></div></div>
@@ -327,7 +334,7 @@
                   <div class="taste-row"><span>Bitterness</span><div class="taste-bar"><i class="active"></i><i class="active"></i><i></i><i></i><i></i></div></div>
                   <div class="taste-row"><span>Body</span><div class="taste-bar"><i class="active"></i><i class="active"></i><i class="active"></i><i></i><i></i></div></div>
                 </div>
-                <p>This profile is based on the selected coffee and roast.</p>
+                <p>Illustrative estimate based on roast level.</p>
               </section>
             </div>
           </aside>
@@ -342,10 +349,10 @@
           <div class="faq-panel">
             <header class="faq-heading"><p class="faq-eyebrow">GOOD QUESTIONS, BETTER COFFEE</p><h2 id="faq-04-title">Spill the <span>beans</span></h2></header>
             <div class="faq-group">
-              <details><summary>01. Should I choose Whole Bean or Ground Coffee?<span aria-hidden="true">⌄</span></summary></details>
-              <details><summary>02. Why does the brewing method matter?<span aria-hidden="true">⌄</span></summary></details>
-              <details><summary>03. Which package size should I choose?<span aria-hidden="true">⌄</span></summary></details>
-              <details><summary>04. Will my coffee stay fresh after opening?<span aria-hidden="true">⌄</span></summary></details>
+              <details><summary>01. Should I choose Whole Bean or Ground Coffee?<span aria-hidden="true">⌄</span></summary><p>Choose whole beans if you grind at home. Choose ground coffee if you want it ready for your brewing method.</p></details>
+              <details><summary>02. Why does the brewing method matter?<span aria-hidden="true">⌄</span></summary><p>Different brewers use different grind sizes to manage how quickly water extracts flavor.</p></details>
+              <details><summary>03. Which package size should I choose?<span aria-hidden="true">⌄</span></summary><p>Choose a size you can use while the coffee still tastes fresh to you.</p></details>
+              <details><summary>04. Will my coffee stay fresh after opening?<span aria-hidden="true">⌄</span></summary><p>Keep opened coffee in a sealed container away from heat, light, and moisture.</p></details>
             </div>
           </div>
         </section>
@@ -358,14 +365,15 @@
             <svg viewBox="0 0 96 48"><use href="#builder-frame-column-corners" /></svg>
           </div>
           <div class="builder-form">
-            <header class="builder-title-block"><p class="builder-eyebrow">STEP 05 OF 05</p><h1 class="builder-title" id="step-05-title">Your mix is ready!</h1><p class="builder-description">Review your custom coffee before adding it to your cart.</p></header>
+            <header class="builder-title-block"><p class="builder-eyebrow">STEP 05 OF 05</p><h1 class="builder-title" id="step-05-title" tabindex="-1">Your mix is <span>ready</span>!</h1><p class="builder-description">Review your custom coffee.</p></header>
             <form class="builder-form-content builder-form-content--step5" action="#" method="post" aria-label="Review blend">
-              <fieldset class="name-section"><legend>Name your blend</legend><input class="name-input" type="text" value="My perfect mix" aria-label="Blend name" /><p class="field-helper">Give your coffee a unique name so you can leave the default one.</p></fieldset>
+              <fieldset class="name-section"><legend>Name your blend</legend><input class="name-input" type="text" placeholder="My perfect mix" name="blend-name" aria-label="Blend name" aria-describedby="blend-name-help" /><p class="field-helper" id="blend-name-help">Give your coffee a name or leave it blank.</p></fieldset>
               <div class="summary-region">
-                <section class="order-details"><h2>Order details</h2><dl><div><dt>Coffee format</dt><dd>Ground Coffee</dd></div><div><dt>Grind size</dt><dd>Fine</dd></div><div><dt>Brewing method</dt><dd>Espresso</dd></div><div><dt>Package size</dt><dd>Base size · 250g</dd></div></dl></section>
-                <section class="price-breakdown"><h2>Price breakdown</h2><dl><div><dt>Coffee beans</dt><dd>240₴</dd></div><div><dt>Roast level</dt><dd>+20 ₴</dd></div><div><dt>Blend type</dt><dd>+30 ₴</dd></div><div><dt>Coffee format</dt><dd>+10 ₴</dd></div><div><dt>Package size</dt><dd>+0 ₴</dd></div></dl></section>
+                <section class="order-details"><h2>Order details</h2><dl><div><dt>Coffee format</dt><dd data-summary="coffee-format">—</dd></div><div><dt>Grind size</dt><dd data-summary="grind-size">—</dd></div><div><dt>Brewing method</dt><dd data-summary="brewing-method">—</dd></div><div><dt>Package size</dt><dd data-summary="package-size">—</dd></div></dl></section>
+                <section class="price-breakdown"><h2>Price breakdown</h2><dl><div><dt>Coffee beans</dt><dd data-price="beansCost">—</dd></div><div><dt>Roast level</dt><dd data-price="roastFee">—</dd></div><div><dt>Blend type</dt><dd data-price="blendFee">—</dd></div><div><dt>Coffee format</dt><dd data-price="formatFee">—</dd></div><div><dt>Package size</dt><dd data-price="packageMultiplier">—</dd></div></dl></section>
               </div>
-              <div class="total-actions"><div class="total-row"><span>Total Price</span><strong>400₴</strong></div><div class="button-row"><button class="secondary-button" type="button" data-builder-back>← Back</button><button class="primary-button" type="button">Add to cart</button></div></div>
+              <div class="total-actions"><div class="total-row"><span>Total Price</span><strong data-price="total">—</strong></div><div class="button-row"><button class="secondary-button shadow-none transition-[transform,translate,box-shadow] duration-200 ease-out hover:-translate-y-[4px] hover:shadow-[0_6px_0_#C9C2BD] active:translate-y-[3px] active:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FC4696] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:translate-y-0" type="button" data-builder-back>← Back</button><button class="primary-button shadow-none transition-[transform,translate,box-shadow] duration-200 ease-out hover:-translate-y-[4px] hover:shadow-[0_6px_0_#C9C2BD] active:translate-y-[3px] active:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FC4696] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:translate-y-0" type="button" disabled data-builder-add-to-cart aria-describedby="checkout-status">Add to cart</button></div></div>
+              <p class="checkout-status" id="checkout-status">Cart is unavailable.</p>
             </form>
           </div>
 
@@ -378,7 +386,8 @@
                 <div class="preview-attribute"><span class="preview-icon preview-icon--roast" aria-hidden="true"><img src="assets/icons/builder/roast.svg" width="24" height="24" alt="" /></span><span class="preview-label">Roast</span><strong>Medium</strong></div>
               </div>
               <section class="preview-section preview-section--composition-populated"><div class="composition-heading"><h2>Blend composition</h2><span>100%</span></div><div class="composition-bars" aria-hidden="true"><span></span><span></span></div><div class="composition-lots"><div><strong>Ethiopia — Lot A</strong><span>60%</span></div><div><strong>Brazil</strong><span>40%</span></div></div></section>
-              <section class="preview-section preview-section--taste-populated">
+              <section class="preview-section preview-section--taste preview-section--placeholder"><h2>Estimated taste profile</h2><p>Choose a roast level to see your estimated taste profile.</p></section>
+              <section class="preview-section preview-section--taste-populated" hidden>
                 <h2>Taste profile</h2>
                 <div class="taste-bars">
                   <div class="taste-row"><span>Acidity</span><div class="taste-bar"><i class="active"></i><i class="active"></i><i class="active"></i><i></i><i></i></div></div>
@@ -386,13 +395,25 @@
                   <div class="taste-row"><span>Bitterness</span><div class="taste-bar"><i class="active"></i><i class="active"></i><i></i><i></i><i></i></div></div>
                   <div class="taste-row"><span>Body</span><div class="taste-bar"><i class="active"></i><i class="active"></i><i class="active"></i><i></i><i></i></div></div>
                 </div>
-                <p>This profile is based on the selected coffee and roast.</p>
+                <p>Illustrative estimate based on roast level.</p>
               </section>
             </div>
           </aside>
         </div>
       </section>
     </main>
+
+    <dialog class="cart-success-dialog" id="cart-success-dialog" aria-labelledby="cart-success-title" aria-describedby="cart-success-description">
+      <img class="cart-success-icon" src="assets/icons/feature-done.svg" width="24" height="24" alt="" />
+      <div class="cart-success-copy">
+        <h2 id="cart-success-title" tabindex="-1" autofocus>Your mix is in the cart!</h2>
+        <p id="cart-success-description">Your one-of-a-kind coffee is now just a checkout away.</p>
+      </div>
+      <div class="cart-success-actions">
+        <button class="primary-button shadow-none transition-[transform,translate,box-shadow] duration-200 ease-out hover:-translate-y-[4px] hover:shadow-[0_6px_0_#C9C2BD] active:translate-y-[3px] active:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FC4696] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:translate-y-0" type="button" disabled>Go to the cart <span aria-hidden="true">→</span></button>
+        <a class="secondary-button shadow-none transition-[transform,translate,box-shadow] duration-200 ease-out hover:-translate-y-[4px] hover:shadow-[0_6px_0_#C9C2BD] active:translate-y-[3px] active:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FC4696] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:translate-y-0" href="index.html#products">Continue shopping</a>
+      </div>
+    </dialog>
 
     <footer id="contact" class="builder-footer" aria-label="Mixora footer">
       <div class="mixora-seam" aria-hidden="true">
