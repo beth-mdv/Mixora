@@ -37,6 +37,9 @@ a {
 #primary-navigation a:hover {
   color: #9A8C83;
 }
+[data-cart-badge] {
+  color: #27140d;
+}
 img {
   display: block;
   max-width: 100%;
@@ -1587,16 +1590,58 @@ footer.container::before {
   z-index: 20;
   bottom: 4px;
   opacity: 0.55;
+  pointer-events: none;
 }
-.hero-pack-pagination .swiper-pagination-bullet {
+.hero-pack-swiper.swiper-horizontal > .hero-pack-pagination .swiper-pagination-bullet {
+  --dot-center: calc(50% + var(--dot-offset));
+  --dot-left: calc(var(--dot-center) - 6px);
+  --dot-right: calc(var(--dot-center) + 6px);
+  /* Keep the inline baseline and the 13px dot pitch. Each target widens
+     below its dot into a separate 24px square. */
+  position: relative;
+  width: 52px;
+  height: 45px;
+  margin: 0 -13px -37px;
+  border-radius: 0;
+  background: none;
+  opacity: 1;
+  pointer-events: auto;
+  clip-path: polygon(
+    var(--dot-left) 0, var(--dot-right) 0,
+    var(--dot-right) 11px, calc(50% + 12px) 21px,
+    calc(50% + 12px) 100%, calc(50% - 12px) 100%,
+    calc(50% - 12px) 21px, var(--dot-left) 11px
+  );
+}
+.hero-pack-pagination .swiper-pagination-bullet:nth-child(1) { --dot-offset: 19.5px; }
+.hero-pack-pagination .swiper-pagination-bullet:nth-child(2) { --dot-offset: 6.5px; }
+.hero-pack-pagination .swiper-pagination-bullet:nth-child(3) { --dot-offset: -6.5px; }
+.hero-pack-pagination .swiper-pagination-bullet:nth-child(4) { --dot-offset: -19.5px; }
+.hero-pack-pagination .swiper-pagination-bullet::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: var(--dot-center);
   width: 5px;
   height: 5px;
-  margin: 0 3px;
+  transform: translateX(-50%);
+  border-radius: 50%;
   background: var(--ink);
+  opacity: var(--swiper-pagination-bullet-inactive-opacity, 0.2);
 }
-.hero-pack-pagination .swiper-pagination-bullet-active {
+.hero-pack-pagination .swiper-pagination-bullet-active::after {
   background: var(--pink);
   opacity: 1;
+}
+.hero-pack-pagination .swiper-pagination-bullet:focus-visible::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: calc(var(--dot-center) - 5.5px);
+  width: 11px;
+  height: 11px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
 }
 .hero-pack-swiper:not(.swiper-initialized) .swiper-wrapper {
   display: flex;
