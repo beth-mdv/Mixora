@@ -88,6 +88,7 @@ async function main() {
     if (msg.method === 'Runtime.exceptionThrown') errors.push(msg.params.exceptionDetails.exception?.description);
     if (msg.method === 'Log.entryAdded' && msg.params.entry.level === 'error') errors.push(msg.params.entry.text);
   });
+  await cdp('Page.enable');
   await cdp('Runtime.enable');
   await cdp('Log.enable');
   const q = selector => 'document.querySelector(' + JSON.stringify(selector) + ')';
@@ -165,6 +166,21 @@ async function main() {
       await pause();
     }
     throw new Error('Timed out: '+expression);
+  }
+  async function reloadPage() {
+    const previousDocument = await evaluate('performance.timeOrigin');
+    const {identifier} = await cdp('Page.addScriptToEvaluateOnNewDocument', {
+      // Register at load so the cart's pageshow refresh runs before the marker.
+      source: `window.addEventListener('load', () => {
+        window.addEventListener('pageshow', () => { window.__mixoraQaPageShown = true; }, {once: true});
+      }, {once: true});`,
+    });
+    try {
+      await cdp('Page.reload', {ignoreCache:true});
+      await until(`performance.timeOrigin !== ${previousDocument} && window.__mixoraQaPageShown === true`);
+    } finally {
+      await cdp('Page.removeScriptToEvaluateOnNewDocument', {identifier});
+    }
   }
   async function navigateBy(selector,path,hash='') {
     await click(selector);
@@ -338,7 +354,7 @@ async function main() {
   assert.match(await valueOf('.cart-item dl','textContent'),/Colombia \(35%\).*Medium.*Whole Bean.*Pour-over.*500 g/);
   assert.equal(await price('[data-cart-unit-price]'),898);
   assert.equal(await price('[data-cart-total]'),898);
-  await cdp('Page.reload',{ignoreCache:true});
+  await reloadPage();
   await until('document.querySelector(".cart-item h2")?.textContent==='+JSON.stringify(name));
   assert.deepEqual(await saved(),firstItems);
   assert.equal(await price('[data-cart-total]'),898);
@@ -419,7 +435,7 @@ async function main() {
   await until('!document.querySelector("[data-cart-empty]").hidden');
   assert.deepEqual(await saved(),[]);
   assert.equal(await valueOf('[data-cart-summary]','hidden'),true);
-  await cdp('Page.reload',{ignoreCache:true});
+  await reloadPage();
   await until('document.querySelector("[data-cart-empty]") && !document.querySelector("[data-cart-empty]").hidden');
   await navigateBy('[data-cart-empty] a','builder.html');
   pass('B12','Second mix preserved first item; total 2,196 ₴, then 400 ₴ after removal, then empty after reload; cart fits 390 px');
