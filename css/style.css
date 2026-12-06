@@ -1807,9 +1807,9 @@ footer.container::before {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  width: 100%;
+  width: var(--coffee-stories-card-width, 100%);
   max-width: 440px;
-  min-height: 420px;
+  min-height: var(--coffee-stories-card-min-height, 420px);
   margin: 0 auto;
   padding: 32px;
   border: 1px solid rgba(39, 20, 13, 0.1);
@@ -1837,7 +1837,6 @@ footer.container::before {
   top: 50%;
   left: 50%;
   height: auto;
-  min-height: 420px;
   margin: 0;
 }
 
@@ -1961,7 +1960,6 @@ footer.container::before {
   }
 
   .scroll-reviews__stage {
-    height: 430px;
     margin-top: 28px;
   }
 
@@ -1973,16 +1971,7 @@ footer.container::before {
   }
 
   .scroll-review-card {
-    width: 100%;
-    min-height: 420px;
-    height: auto;
-    padding: 28px 24px;
     border-radius: var(--coffee-stories-radius-lg);
-  }
-
-  .scroll-review-card__text {
-    max-width: 14ch;
-    font-size: clamp(24px, 7vw, 28px);
   }
 
   .scroll-reviews__decor--left {
@@ -1991,6 +1980,49 @@ footer.container::before {
 
   .scroll-reviews__decor--right {
     right: 4%;
+  }
+}
+
+@media (max-width: 767px) {
+  .scroll-reviews {
+    --coffee-stories-card-width: min(70vw, 248px, 100%);
+    --coffee-stories-card-min-height: 224px;
+  }
+
+  .scroll-reviews__stage {
+    gap: 16px;
+  }
+
+  .scroll-review-card {
+    padding: 38px 16px 16px;
+  }
+
+  .scroll-reviews.is-enhanced .scroll-review-card {
+    /* Keep the existing GSAP starting position below the mobile viewport. */
+    top: calc(50% + 50vh - var(--coffee-stories-card-min-height));
+    top: calc(50% + 50svh - var(--coffee-stories-card-min-height));
+  }
+
+  .scroll-review-card__number {
+    top: 12px;
+    left: 16px;
+  }
+
+  .scroll-review-card__quote {
+    top: 6px;
+    right: 16px;
+    font-size: 3.25rem;
+  }
+
+  .scroll-review-card__text {
+    max-width: none;
+    font-size: 20px;
+    line-height: 1.1;
+  }
+
+  .scroll-review-card__author {
+    gap: 2px;
+    margin-top: 12px;
   }
 }
 
@@ -2006,9 +2038,9 @@ footer.container::before {
     position: relative !important;
     top: auto !important;
     left: auto !important;
-    width: min(440px, 100%) !important;
+    width: min(440px, var(--coffee-stories-card-width, 100%)) !important;
     height: auto !important;
-    min-height: 420px !important;
+    min-height: var(--coffee-stories-card-min-height, 420px) !important;
     margin: 0 auto !important;
     transform: none !important;
   }

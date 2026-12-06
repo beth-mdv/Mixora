@@ -16,12 +16,14 @@ function initScrollReviews() {
   gsap.registerPlugin(ScrollTrigger);
 
   const media = gsap.matchMedia();
+  const mobileLayout = window.matchMedia("(max-width: 767px)");
 
   media.add(
     "(prefers-reduced-motion: no-preference) and (min-height: 621px)",
     () => {
       const stage = section.querySelector(".scroll-reviews__stage");
       const title = section.querySelector(".scroll-reviews__title");
+      const note = section.querySelector(".scroll-reviews__note");
       const cards = gsap.utils.toArray(".scroll-review-card", section);
       const rotations = [-4, 3, -2, 5, -3, 2];
 
@@ -67,17 +69,24 @@ function initScrollReviews() {
 
       cards.forEach((card, index) => {
         const step = index * cardStep;
-
         timeline.to(
           card,
           {
             yPercent: () => {
+              const mobile = mobileLayout.matches;
               const stageRect = stage.getBoundingClientRect();
-              const titleBottom = title.getBoundingClientRect().bottom;
-              const stageCenter = stageRect.top + stageRect.height / 2;
-              const targetTop = titleBottom - titleOverlap;
+              const cardHeight = card.offsetHeight;
+              const anchorTop = stageRect.top + (mobile ? card.offsetTop : stageRect.height / 2);
+              let targetTop;
+              if (mobile && note) {
+                const contentBottom = note.getBoundingClientRect().bottom;
+                const sectionBottom = section.getBoundingClientRect().bottom;
+                targetTop = (contentBottom + sectionBottom - cardHeight) / 2;
+              } else {
+                targetTop = title.getBoundingClientRect().bottom - titleOverlap;
+              }
 
-              return ((targetTop - stageCenter) / card.offsetHeight) * 100;
+              return ((targetTop - anchorTop) / cardHeight) * 100;
             },
             duration: cardDuration,
           },
